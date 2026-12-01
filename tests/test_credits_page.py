@@ -50,7 +50,7 @@ def patreon_page() -> dict:
 
 
 class CreditsPageTests(unittest.TestCase):
-    def build(self, supporters: dict, *, sponsors: list[dict] | None = None) -> tuple[str, dict]:
+    def build(self, supporters: dict, *, sponsors: object = None) -> tuple[str, dict]:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         root = pathlib.Path(temporary.name)
@@ -111,6 +111,12 @@ class CreditsPageTests(unittest.TestCase):
         self.assertIn('<li class="cr-sponsor">', page)
         self.assertNotIn("--cr-plate", page)
         self.assertNotIn("plate", document["sponsors"][0])
+
+    def test_sponsors_that_are_not_entries_are_left_out(self) -> None:
+        for sponsors in ("Tools & Co.", {"name": "Tools & Co."}, ["Tools & Co.", 7, None, []]):
+            page, document = self.build({}, sponsors=sponsors)
+            self.assertNotIn('id="sponsors"', page)
+            self.assertEqual([], document["sponsors"])
 
     def test_empty_sponsors_omit_the_section(self) -> None:
         page, document = self.build({}, sponsors=[])

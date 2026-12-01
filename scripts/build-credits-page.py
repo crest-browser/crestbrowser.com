@@ -125,7 +125,11 @@ class Sponsor:
     plate: Optional[str]
 
     @staticmethod
-    def read(value: dict) -> Optional["Sponsor"]:
+    def read(value: object) -> Optional["Sponsor"]:
+        """The sponsor `value` describes, or nil when it is not an entry with
+        everything a card needs."""
+        if not isinstance(value, dict):
+            return None
         name = str(value.get("name", "")).strip()
         link = Link.read(value.get("link"))
         image = str(value.get("image", "")).strip()
@@ -754,7 +758,8 @@ def build(
     supporters = document.get("supporters", {})
     tiers = read_tiers(supporters)
     by_tier = resolve_supporters(supporters, tiers, patrons)
-    sponsors = tuple(sponsor for sponsor in map(Sponsor.read, document.get("sponsors", [])) if sponsor)
+    listed = document.get("sponsors", [])
+    sponsors = tuple(sponsor for sponsor in map(Sponsor.read, listed if isinstance(listed, list) else []) if sponsor)
     if output.exists():
         shutil.rmtree(output)
     output.mkdir(parents=True)
