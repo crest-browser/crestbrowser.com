@@ -139,6 +139,7 @@ ICONS = {
     "swap": icon('<path d="M7 7h11l-3-3M17 17H6l3 3"/>'),
     "mac": icon('<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M1.8 19.5h20.4"/>'),
     "phone": icon('<rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/>'),
+    "windows": icon('<path d="M3 5.5 21 3v18L3 18.5zM11 4.4v15.2M3 12h18"/>'),
     "arrow-left": icon('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
     "arrow-right": icon('<path d="M5 12h14M13 6l6 6-6 6"/>'),
 }
@@ -179,6 +180,12 @@ PLATFORMS = (
             Channel("ios", "app-store", "App Store", "sky"),
             Channel("ios", "testflight", "TestFlight", "coral"),
         ),
+    ),
+    Platform(
+        "windows",
+        "Windows",
+        "windows",
+        (Channel("windows", "development", "Development", "butter"),),
     ),
 )
 

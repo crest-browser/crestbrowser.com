@@ -29,8 +29,8 @@ jobs:
         with:
           repository: crest-browser/Crest
           path: crest
-          # Release pages read every release tag, and the history of the
-          # marketing version for the day each version landed.
+          # Release pages read every release tag, the marketing-version
+          # history, and the Windows appcast history on origin/updates.
           fetch-depth: 0
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
