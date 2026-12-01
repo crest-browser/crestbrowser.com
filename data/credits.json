@@ -23,7 +23,8 @@
       "alt": "CI powered by Blacksmith",
       "width": 736,
       "height": 252,
-      "note": "Blacksmith sponsors the CI minutes that build and check changes to Crest."
+      "plate": "#0D1116",
+      "note": "Sponsors the CI minutes that build and check changes to Crest."
     }
   ],
   "supporters": {

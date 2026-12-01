@@ -121,6 +121,8 @@ class Sponsor:
     width: int
     height: int
     note: str
+    # The image's own background, which its plate on the card continues.
+    plate: Optional[str]
 
     @staticmethod
     def read(value: dict) -> Optional["Sponsor"]:
@@ -135,7 +137,15 @@ class Sponsor:
             return None
         if type(width) is not int or type(height) is not int or min(width, height) < 1:
             return None
-        return Sponsor(name, link, image, alt, width, height, note)
+        plate = value.get("plate")
+        if not (
+            isinstance(plate, str)
+            and len(plate) == 7
+            and plate[0] == "#"
+            and all(digit in "0123456789abcdefABCDEF" for digit in plate[1:])
+        ):
+            plate = None
+        return Sponsor(name, link, image, alt, width, height, note, plate)
 
 
 @dataclass(frozen=True)
@@ -557,20 +567,30 @@ def contributors_html(contributors: Optional[list[Contributor]], repository: str
     )
 
 
-def sponsors_html(sponsors: tuple[Sponsor, ...]) -> str:
+def sponsors_html(sponsors: tuple[Sponsor, ...], images: Images) -> str:
+    """Each sponsor on a card of the supporters' kind: its image on a plate
+    beside its name, what it sponsors, and its site. The site's link covers
+    the whole card."""
     if not sponsors:
         return ""
-    items = "".join(
-        f'<li><a class="cr-sponsor-link" href="{attribute(sponsor.link.url)}" rel="sponsored noopener">'
-        f'<img src="{attribute(sponsor.image)}" alt="{attribute(sponsor.alt)}" '
-        f'width="{sponsor.width}" height="{sponsor.height}"></a>'
-        f'<p class="cr-sponsor-note">{html.escape(sponsor.note)}</p></li>'
-        for sponsor in sponsors
-    )
-    return (
-        f'<section class="cr-section" id="sponsors">{section_header("Sponsors", "sparkles", "var(--butter)")}'
-        f'<ul class="cr-sponsors">{items}</ul></section>'
-    )
+    items = []
+    for sponsor in sponsors:
+        plate = f' style="--cr-plate: {sponsor.plate}"' if sponsor.plate else ""
+        items.append(
+            f'<li class="cr-sponsor"{plate}><span class="cr-sponsor-plate">'
+            f'<img src="{attribute(sponsor.image)}" alt="{attribute(sponsor.alt)}" '
+            f'width="{sponsor.width}" height="{sponsor.height}"></span>'
+            f'<div class="cr-sponsor-text"><strong>{html.escape(sponsor.name)}</strong>'
+            f'<p class="cr-sponsor-note">{html.escape(sponsor.note)}</p>'
+            f'<a class="cr-supporter-link cr-sponsor-link" href="{attribute(sponsor.link.url)}" rel="sponsored noopener">'
+            f'{link_icon(sponsor.link, images)}<span>{html.escape(sponsor.link.host)}</span></a></div></li>'
+        )
+    return f"""<section class="cr-band cr-sponsors stack-sage" id="sponsors">
+      <div class="cr-band-inner">
+        {section_header("Sponsors", "sparkles", "var(--paper)")}
+        <ul class="cr-sponsor-list">{"".join(items)}</ul>
+      </div>
+    </section>"""
 
 
 def supporters_html(tiers: list[Tier], by_tier: dict[str, list[Supporter]], images: Images) -> str:
@@ -601,8 +621,8 @@ def supporters_html(tiers: list[Tier], by_tier: dict[str, list[Supporter]], imag
             f'<header class="cr-tier-head">{banner(tier.color, "cr-banner")}<h3>{html.escape(tier.title)}</h3>'
             f'<span>${tier.monthly}/month</span></header><ul>{"".join(items)}</ul></div>'
         )
-    return f"""<section class="cr-supporters stack-butter" id="supporters">
-      <div class="cr-supporters-inner">
+    return f"""<section class="cr-band cr-supporters stack-butter" id="supporters">
+      <div class="cr-band-inner">
         {section_header("Supporters", "heart", "var(--paper)")}
         {"".join(blocks)}
         <footer class="cr-support">
@@ -648,8 +668,8 @@ def page_html(document: dict, contributors: Optional[list[Contributor]], by_tier
       {people_section("community", "Community support", "people", "var(--sage)", community, images)}
       {contributors_html(contributors, repository, images)}
       {role_sections}
-      {sponsors_html(sponsors)}
     </div>
+    {sponsors_html(sponsors, images)}
     {supporters_html(tiers, by_tier, images)}
   </main>
 """
@@ -696,6 +716,7 @@ def credits_document(document: dict, contributors: Optional[list[Contributor]], 
                 "width": sponsor.width,
                 "height": sponsor.height,
                 "note": sponsor.note,
+                **({"plate": sponsor.plate} if sponsor.plate else {}),
             }
             for sponsor in sponsors
         ],

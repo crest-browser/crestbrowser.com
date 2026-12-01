@@ -88,7 +88,29 @@ class CreditsPageTests(unittest.TestCase):
             page,
         )
         self.assertIn("Tools &amp; Co. sponsors &lt;build checks&gt;.", page)
+        self.assertIn("<strong>Tools &amp; Co.</strong>", page)
+        self.assertIn("<span>tools.example</span></a>", page)
+        self.assertEqual(1, page.count('href="https://tools.example/'))
         self.assertEqual([sponsor], document["sponsors"])
+
+    def test_a_sponsor_plate_takes_only_a_hex_color(self) -> None:
+        sponsor = {
+            "name": "Tools & Co.",
+            "link": "https://tools.example",
+            "image": "/assets/sponsors/tools.png",
+            "alt": "Tools & Co.",
+            "width": 320,
+            "height": 80,
+            "note": "Sponsors build checks.",
+        }
+        page, document = self.build({}, sponsors=[{**sponsor, "plate": "#0D1116"}])
+        self.assertIn('<li class="cr-sponsor" style="--cr-plate: #0D1116">', page)
+        self.assertEqual("#0D1116", document["sponsors"][0]["plate"])
+
+        page, document = self.build({}, sponsors=[{**sponsor, "plate": "red; background: url(x)"}])
+        self.assertIn('<li class="cr-sponsor">', page)
+        self.assertNotIn("--cr-plate", page)
+        self.assertNotIn("plate", document["sponsors"][0])
 
     def test_empty_sponsors_omit_the_section(self) -> None:
         page, document = self.build({}, sponsors=[])
