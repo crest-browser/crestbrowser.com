@@ -576,10 +576,11 @@ def contributors_html(contributors: Optional[list[Contributor]], repository: str
     )
 
 
-def sponsors_html(sponsors: tuple[Sponsor, ...], images: Images) -> str:
+def sponsors_html(sponsors: tuple[Sponsor, ...]) -> str:
     """Each sponsor on a card of the supporters' kind: its image on a plate
     beside its name, what it sponsors, and its site. The site's link covers
-    the whole card."""
+    the whole card. Everything on the card comes from this repository: the
+    build fetches nothing from a sponsor's site."""
     if not sponsors:
         return ""
     items = []
@@ -592,7 +593,7 @@ def sponsors_html(sponsors: tuple[Sponsor, ...], images: Images) -> str:
             f'<div class="cr-sponsor-text"><strong>{html.escape(sponsor.name)}</strong>'
             f'<p class="cr-sponsor-note">{html.escape(sponsor.note)}</p>'
             f'<a class="cr-supporter-link cr-sponsor-link" href="{attribute(sponsor.link.url)}" rel="sponsored noopener">'
-            f'{link_icon(sponsor.link, images)}<span>{html.escape(sponsor.link.host)}</span></a></div></li>'
+            f'{ICONS["globe"]}<span>{html.escape(sponsor.link.host)}</span></a></div></li>'
         )
     return f"""<section class="cr-band cr-sponsors stack-sage" id="sponsors">
       <div class="cr-band-inner">
@@ -678,7 +679,7 @@ def page_html(document: dict, contributors: Optional[list[Contributor]], by_tier
       {contributors_html(contributors, repository, images)}
       {role_sections}
     </div>
-    {sponsors_html(sponsors, images)}
+    {sponsors_html(sponsors)}
     {supporters_html(tiers, by_tier, images)}
   </main>
 """
