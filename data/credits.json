@@ -11,7 +11,8 @@
   "contributors": {
     "repository": "crest-browser/Crest",
     "exclude": [
-      "pauljoda"
+      "pauljoda",
+      "claude"
     ]
   },
   "roles": [],

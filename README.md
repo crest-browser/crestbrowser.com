@@ -25,8 +25,9 @@ Release notes and Help Center articles are written in Crest, not here.
 
 ## Credits
 
-`/credits/` lists the developer, the community, the code contributors GitHub
-lists for Crest without bots, any other roles in `data/credits.json`, in-kind
+`/credits/` lists the developer, the community, the code contributors to Crest
+without bots (commit authors GitHub lists, and everyone a `Co-authored-by`
+trailer credits), any other roles in `data/credits.json`, in-kind
 sponsors, and monthly supporters by tier, each marked with the service they give
 through. When the repository secret `PATREON_ACCESS_TOKEN` holds the Patreon
 campaign's creator access token, its active patrons are listed at the highest

@@ -3,14 +3,18 @@
 
 Writes `site/credits/`, which is generated at deploy time and never committed:
 
-- `index.html`: the developer, the community, the code contributors GitHub
-  lists, any other roles, in-kind sponsors, and the supporters by tier.
+- `index.html`: the developer, the community, the code contributors, any
+  other roles, in-kind sponsors, and the supporters by tier.
 - `credits.json`: the same credits as structured data.
 - `images/`: each contributor's avatar and each link's site icon, so the page
   loads nothing from other sites.
 
 Code contributors come from GitHub's contributor list for the repository,
-without bots; `GITHUB_TOKEN` raises the rate limit.
+which counts only commit authors, joined by everyone a `Co-authored-by` trailer
+on the default branch credits, as GitHub links each to an account. Bots are
+left out, and the most commits come first. `GITHUB_TOKEN` raises the rate limit
+and is needed to read co-authors, which GitHub serves only to signed-in
+requests; without it the page lists commit authors alone.
 
 Supporters come from the file and, when `PATREON_ACCESS_TOKEN` holds the
 campaign's creator access token, from its active patrons, each at the highest
@@ -114,6 +118,7 @@ class Contributor:
     login: str
     url: str
     avatar_url: str
+    commits: int
 
 
 @dataclass(frozen=True)
@@ -271,11 +276,91 @@ def github_contributors(repository: str, exclude: set[str], token: Optional[str]
             if not login or item.get("type") != "User" or login.casefold() in exclude:
                 continue
             contributors.append(
-                Contributor(login, str(item.get("html_url", "")), str(item.get("avatar_url", "")))
+                Contributor(
+                    login,
+                    str(item.get("html_url", "")),
+                    str(item.get("avatar_url", "")),
+                    int(item.get("contributions", 0) or 0),
+                )
             )
         if len(listed) < 100:
             break
     return contributors
+
+
+CO_AUTHORS_QUERY = """
+query($owner: String!, $name: String!, $after: String) {
+  repository(owner: $owner, name: $name) {
+    defaultBranchRef { target { ... on Commit {
+      history(first: 100, after: $after) {
+        pageInfo { hasNextPage endCursor }
+        nodes { authors(first: 20) { nodes { user { login url avatarUrl } } } }
+      }
+    } } }
+  }
+}
+"""
+
+
+def github_co_authors(repository: str, token: str) -> Optional[list[Contributor]]:
+    """Everyone a `Co-authored-by` trailer on the default branch credits whom
+    GitHub links to an account, each with the commits they co-authored; nil
+    when GitHub cannot be reached. A commit's first author is its own author,
+    whom the contributor list already counts."""
+    owner, _, name = repository.partition("/")
+    found: dict[str, Contributor] = {}
+    after: Optional[str] = None
+    for _ in range(100):
+        body = json.dumps(
+            {"query": CO_AUTHORS_QUERY, "variables": {"owner": owner, "name": name, "after": after}}
+        ).encode()
+        request = urllib.request.Request(
+            "https://api.github.com/graphql",
+            data=body,
+            headers={"User-Agent": USER_AGENT, "Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+                answer = json.loads(response.read())
+            history = answer["data"]["repository"]["defaultBranchRef"]["target"]["history"]
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError, KeyError, TypeError) as error:
+            print(f"warning: could not read co-authors from GitHub: {error}", file=sys.stderr)
+            return None
+        for commit in history.get("nodes") or []:
+            for author in (commit.get("authors") or {}).get("nodes", [])[1:]:
+                user = (author or {}).get("user")
+                if not user or not user.get("login"):
+                    continue
+                login = str(user["login"])
+                known = found.get(login.casefold())
+                found[login.casefold()] = Contributor(
+                    login, str(user.get("url", "")), str(user.get("avatarUrl", "")), (known.commits if known else 0) + 1
+                )
+        page = history.get("pageInfo") or {}
+        if not page.get("hasNextPage"):
+            break
+        after = page.get("endCursor")
+    return list(found.values())
+
+
+def merge_contributors(
+    authors: Optional[list[Contributor]], co_authors: Optional[list[Contributor]], exclude: set[str]
+) -> Optional[list[Contributor]]:
+    """The commit authors and co-authors as one list, each person once with
+    their commits added together, most commits first; nil when neither list
+    could be read."""
+    if authors is None and co_authors is None:
+        return None
+    merged: dict[str, Contributor] = {}
+    for person in (authors or []) + (co_authors or []):
+        key = person.login.casefold()
+        if key in exclude or person.login.endswith("[bot]"):
+            continue
+        known = merged.get(key)
+        merged[key] = (
+            Contributor(known.login, known.url, known.avatar_url, known.commits + person.commits) if known else person
+        )
+    return sorted(merged.values(), key=lambda person: (-person.commits, person.login.casefold()))
 
 
 def patreon_patrons(token: str) -> Optional[list[Patron]]:
@@ -792,7 +877,9 @@ def main() -> int:
     settings = document.get("contributors", {})
     repository = str(settings.get("repository", "crest-browser/Crest"))
     exclude = {str(login).casefold() for login in settings.get("exclude", [])}
-    contributors = github_contributors(repository, exclude, os.environ.get("GITHUB_TOKEN"))
+    github_token = os.environ.get("GITHUB_TOKEN")
+    co_authors = github_co_authors(repository, github_token) if github_token else None
+    contributors = merge_contributors(github_contributors(repository, exclude, github_token), co_authors, exclude)
     patreon_token = os.environ.get("PATREON_ACCESS_TOKEN")
     patrons = patreon_patrons(patreon_token) if patreon_token else None
     by_tier = build(root, output, contributors=contributors, patrons=patrons, fetcher=lambda url: fetch(url, accept="image/*"))
