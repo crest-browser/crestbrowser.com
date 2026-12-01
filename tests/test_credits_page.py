@@ -124,6 +124,28 @@ class CreditsPageTests(unittest.TestCase):
         self.assertIsNone(credits.image_extension(b'<svg xmlns="http://www.w3.org/2000/svg"><script>1</script></svg>'))
         self.assertIsNone(credits.image_extension(b"<!doctype html><title>Not found</title>"))
 
+    def test_a_link_that_is_not_an_address_is_no_link(self) -> None:
+        self.assertIsNone(credits.Link.read("https://[tools.example"))
+        self.assertIsNone(credits.Link.read("ftp://tools.example"))
+        self.assertIsNone(credits.Link.read(7))
+        self.assertEqual("tools.example", credits.Link.read("tools.example").host)
+        page, document = self.build(
+            {},
+            sponsors=[
+                {
+                    "name": "Tools & Co.",
+                    "link": "https://[tools.example",
+                    "image": "/assets/sponsors/tools.png",
+                    "alt": "Tools & Co.",
+                    "width": 320,
+                    "height": 80,
+                    "note": "Sponsors build checks.",
+                }
+            ],
+        )
+        self.assertNotIn('id="sponsors"', page)
+        self.assertEqual([], document["sponsors"])
+
     def test_empty_sponsors_omit_the_section(self) -> None:
         page, document = self.build({}, sponsors=[])
         self.assertNotIn('id="sponsors"', page)

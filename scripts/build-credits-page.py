@@ -78,8 +78,12 @@ class Link:
         text = value.strip()
         if "://" not in text:
             text = f"https://{text}"
-        parts = urllib.parse.urlsplit(text)
-        if parts.scheme not in ("http", "https") or not parts.hostname:
+        try:
+            parts = urllib.parse.urlsplit(text)
+            host = parts.hostname
+        except ValueError:
+            return None
+        if parts.scheme not in ("http", "https") or not host:
             return None
         return Link(text)
 
