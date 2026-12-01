@@ -4,8 +4,8 @@
 Writes `site/credits/`, which is generated at deploy time and never committed:
 
 - `index.html`: the developer, the community, the code contributors GitHub
-  lists, any other roles, and the supporters by tier.
-- `credits.json`: the same people, for Crest itself.
+  lists, any other roles, in-kind sponsors, and the supporters by tier.
+- `credits.json`: the same credits as structured data.
 - `images/`: each contributor's avatar and each link's site icon, so the page
   loads nothing from other sites.
 
@@ -44,7 +44,7 @@ from site_page import FOOTER, banner, head_html, header_html, icon  # noqa: E402
 
 
 CREDITS_PATH = pathlib.PurePosixPath("data/credits.json")
-STYLESHEET = "/assets/credits.css?v=20261121-credits-2"
+STYLESHEET = "/assets/credits.css?v=20261130-credits-3"
 PAGE_PATH = "/credits/"
 USER_AGENT = "crestbrowser.com credits"
 TIMEOUT = 20
@@ -78,8 +78,12 @@ class Link:
         text = value.strip()
         if "://" not in text:
             text = f"https://{text}"
-        parts = urllib.parse.urlsplit(text)
-        if parts.scheme not in ("http", "https") or not parts.hostname:
+        try:
+            parts = urllib.parse.urlsplit(text)
+            host = parts.hostname
+        except ValueError:
+            return None
+        if parts.scheme not in ("http", "https") or not host:
             return None
         return Link(text)
 
@@ -110,6 +114,46 @@ class Contributor:
     login: str
     url: str
     avatar_url: str
+
+
+@dataclass(frozen=True)
+class Sponsor:
+    name: str
+    link: Link
+    image: str
+    alt: str
+    width: int
+    height: int
+    note: str
+    # The image's own background, which its plate on the card continues.
+    plate: Optional[str]
+
+    @staticmethod
+    def read(value: object) -> Optional["Sponsor"]:
+        """The sponsor `value` describes, or nil when it is not an entry with
+        everything a card needs."""
+        if not isinstance(value, dict):
+            return None
+        name = str(value.get("name", "")).strip()
+        link = Link.read(value.get("link"))
+        image = str(value.get("image", "")).strip()
+        alt = str(value.get("alt", "")).strip()
+        width = value.get("width")
+        height = value.get("height")
+        note = str(value.get("note", "")).strip()
+        if not (name and link and image.startswith("/assets/") and alt and note):
+            return None
+        if type(width) is not int or type(height) is not int or min(width, height) < 1:
+            return None
+        plate = value.get("plate")
+        if not (
+            isinstance(plate, str)
+            and len(plate) == 7
+            and plate[0] == "#"
+            and all(digit in "0123456789abcdefABCDEF" for digit in plate[1:])
+        ):
+            plate = None
+        return Sponsor(name, link, image, alt, width, height, note, plate)
 
 
 @dataclass(frozen=True)
@@ -422,13 +466,14 @@ IMAGE_SIGNATURES = (
     (b"\xff\xd8\xff", "jpg"),
     (b"GIF8", "gif"),
     (b"\x00\x00\x01\x00", "ico"),
-    (b"<svg", "svg"),
 )
 
 
 def image_extension(body: bytes) -> Optional[str]:
     """The extension of the image format `body` holds, or nil when it holds
-    none the page shows, such as an error page."""
+    none the page saves, such as an error page. Only bitmaps are saved: an SVG
+    fetched from another site could carry script, and would be served from
+    this site."""
     if body[:4] == b"RIFF" and body[8:12] == b"WEBP":
         return "webp"
     return next((extension for signature, extension in IMAGE_SIGNATURES if body.startswith(signature)), None)
@@ -531,6 +576,33 @@ def contributors_html(contributors: Optional[list[Contributor]], repository: str
     )
 
 
+def sponsors_html(sponsors: tuple[Sponsor, ...]) -> str:
+    """Each sponsor on a card of the supporters' kind: its image on a plate
+    beside its name, what it sponsors, and its site. The site's link covers
+    the whole card. Everything on the card comes from this repository: the
+    build fetches nothing from a sponsor's site."""
+    if not sponsors:
+        return ""
+    items = []
+    for sponsor in sponsors:
+        plate = f' style="--cr-plate: {sponsor.plate}"' if sponsor.plate else ""
+        items.append(
+            f'<li class="cr-sponsor"{plate}><span class="cr-sponsor-plate">'
+            f'<img src="{attribute(sponsor.image)}" alt="{attribute(sponsor.alt)}" '
+            f'width="{sponsor.width}" height="{sponsor.height}"></span>'
+            f'<div class="cr-sponsor-text"><strong>{html.escape(sponsor.name)}</strong>'
+            f'<p class="cr-sponsor-note">{html.escape(sponsor.note)}</p>'
+            f'<a class="cr-supporter-link cr-sponsor-link" href="{attribute(sponsor.link.url)}" rel="sponsored noopener">'
+            f'{ICONS["globe"]}<span>{html.escape(sponsor.link.host)}</span></a></div></li>'
+        )
+    return f"""<section class="cr-band cr-sponsors stack-sage" id="sponsors">
+      <div class="cr-band-inner">
+        {section_header("Sponsors", "sparkles", "var(--paper)")}
+        <ul class="cr-sponsor-list">{"".join(items)}</ul>
+      </div>
+    </section>"""
+
+
 def supporters_html(tiers: list[Tier], by_tier: dict[str, list[Supporter]], images: Images) -> str:
     blocks = []
     for index, tier in enumerate(tiers):
@@ -559,8 +631,8 @@ def supporters_html(tiers: list[Tier], by_tier: dict[str, list[Supporter]], imag
             f'<header class="cr-tier-head">{banner(tier.color, "cr-banner")}<h3>{html.escape(tier.title)}</h3>'
             f'<span>${tier.monthly}/month</span></header><ul>{"".join(items)}</ul></div>'
         )
-    return f"""<section class="cr-supporters stack-butter" id="supporters">
-      <div class="cr-supporters-inner">
+    return f"""<section class="cr-band cr-supporters stack-butter" id="supporters">
+      <div class="cr-band-inner">
         {section_header("Supporters", "heart", "var(--paper)")}
         {"".join(blocks)}
         <footer class="cr-support">
@@ -578,7 +650,7 @@ def brand_button(source: Source) -> str:
     )
 
 
-def page_html(document: dict, contributors: Optional[list[Contributor]], by_tier: dict[str, list[Supporter]], tiers: list[Tier], images: Images) -> str:
+def page_html(document: dict, contributors: Optional[list[Contributor]], by_tier: dict[str, list[Supporter]], tiers: list[Tier], images: Images, sponsors: tuple[Sponsor, ...]) -> str:
     community = tuple(person for person in map(Person.read, document.get("community", [])) if person)
     roles = read_roles(document)
     repository = str(document.get("contributors", {}).get("repository", "crest-browser/Crest"))
@@ -589,7 +661,7 @@ def page_html(document: dict, contributors: Optional[list[Contributor]], by_tier
     return (
         head_html(
             "Crest Credits",
-            "The people who build Crest, help its community, contribute its code and support its work.",
+            "The people and organizations that build Crest, help its community and support its work.",
             PAGE_PATH,
             stylesheet=STYLESHEET,
             json_path=f"{PAGE_PATH}credits.json",
@@ -607,6 +679,7 @@ def page_html(document: dict, contributors: Optional[list[Contributor]], by_tier
       {contributors_html(contributors, repository, images)}
       {role_sections}
     </div>
+    {sponsors_html(sponsors)}
     {supporters_html(tiers, by_tier, images)}
   </main>
 """
@@ -626,7 +699,7 @@ def read_roles(document: dict) -> list[Role]:
     return roles
 
 
-def credits_document(document: dict, contributors: Optional[list[Contributor]], by_tier: dict[str, list[Supporter]], tiers: list[Tier]) -> dict:
+def credits_document(document: dict, contributors: Optional[list[Contributor]], by_tier: dict[str, list[Supporter]], tiers: list[Tier], sponsors: tuple[Sponsor, ...]) -> dict:
     def person(value: Person) -> dict:
         return {"name": value.name, "links": [link.url for link in value.links]}
 
@@ -643,6 +716,19 @@ def credits_document(document: dict, contributors: Optional[list[Contributor]], 
             {"title": role.title, "people": [person(value) for value in role.people]}
             for role in read_roles(document)
             if role.people
+        ],
+        "sponsors": [
+            {
+                "name": sponsor.name,
+                "link": sponsor.link.url,
+                "image": sponsor.image,
+                "alt": sponsor.alt,
+                "width": sponsor.width,
+                "height": sponsor.height,
+                "note": sponsor.note,
+                **({"plate": sponsor.plate} if sponsor.plate else {}),
+            }
+            for sponsor in sponsors
         ],
         "supporters": [
             {
@@ -678,13 +764,15 @@ def build(
     supporters = document.get("supporters", {})
     tiers = read_tiers(supporters)
     by_tier = resolve_supporters(supporters, tiers, patrons)
+    listed = document.get("sponsors", [])
+    sponsors = tuple(sponsor for sponsor in map(Sponsor.read, listed if isinstance(listed, list) else []) if sponsor)
     if output.exists():
         shutil.rmtree(output)
     output.mkdir(parents=True)
     images = Images(output / "images", fetcher)
-    (output / "index.html").write_text(page_html(document, contributors, by_tier, tiers, images), encoding="utf-8")
+    (output / "index.html").write_text(page_html(document, contributors, by_tier, tiers, images, sponsors), encoding="utf-8")
     (output / "credits.json").write_text(
-        json.dumps(credits_document(document, contributors, by_tier, tiers), indent=2) + "\n", encoding="utf-8"
+        json.dumps(credits_document(document, contributors, by_tier, tiers, sponsors), indent=2) + "\n", encoding="utf-8"
     )
     return by_tier
 
