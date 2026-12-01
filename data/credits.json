@@ -15,6 +15,17 @@
     ]
   },
   "roles": [],
+  "sponsors": [
+    {
+      "name": "Blacksmith",
+      "link": "https://blacksmith.sh",
+      "image": "/assets/sponsors/blacksmith-ci-powered-by.png",
+      "alt": "CI powered by Blacksmith",
+      "width": 736,
+      "height": 252,
+      "note": "Blacksmith sponsors the CI minutes that build and check changes to Crest."
+    }
+  ],
   "supporters": {
     "tiers": [
       {

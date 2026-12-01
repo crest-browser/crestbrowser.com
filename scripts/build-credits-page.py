@@ -4,8 +4,8 @@
 Writes `site/credits/`, which is generated at deploy time and never committed:
 
 - `index.html`: the developer, the community, the code contributors GitHub
-  lists, any other roles, and the supporters by tier.
-- `credits.json`: the same people, for Crest itself.
+  lists, any other roles, in-kind sponsors, and the supporters by tier.
+- `credits.json`: the same credits as structured data.
 - `images/`: each contributor's avatar and each link's site icon, so the page
   loads nothing from other sites.
 
@@ -44,7 +44,7 @@ from site_page import FOOTER, banner, head_html, header_html, icon  # noqa: E402
 
 
 CREDITS_PATH = pathlib.PurePosixPath("data/credits.json")
-STYLESHEET = "/assets/credits.css?v=20261121-credits-2"
+STYLESHEET = "/assets/credits.css?v=20261130-credits-3"
 PAGE_PATH = "/credits/"
 USER_AGENT = "crestbrowser.com credits"
 TIMEOUT = 20
@@ -110,6 +110,32 @@ class Contributor:
     login: str
     url: str
     avatar_url: str
+
+
+@dataclass(frozen=True)
+class Sponsor:
+    name: str
+    link: Link
+    image: str
+    alt: str
+    width: int
+    height: int
+    note: str
+
+    @staticmethod
+    def read(value: dict) -> Optional["Sponsor"]:
+        name = str(value.get("name", "")).strip()
+        link = Link.read(value.get("link"))
+        image = str(value.get("image", "")).strip()
+        alt = str(value.get("alt", "")).strip()
+        width = value.get("width")
+        height = value.get("height")
+        note = str(value.get("note", "")).strip()
+        if not (name and link and image.startswith("/assets/") and alt and note):
+            return None
+        if type(width) is not int or type(height) is not int or min(width, height) < 1:
+            return None
+        return Sponsor(name, link, image, alt, width, height, note)
 
 
 @dataclass(frozen=True)
@@ -531,6 +557,22 @@ def contributors_html(contributors: Optional[list[Contributor]], repository: str
     )
 
 
+def sponsors_html(sponsors: tuple[Sponsor, ...]) -> str:
+    if not sponsors:
+        return ""
+    items = "".join(
+        f'<li><a class="cr-sponsor-link" href="{attribute(sponsor.link.url)}" rel="sponsored noopener">'
+        f'<img src="{attribute(sponsor.image)}" alt="{attribute(sponsor.alt)}" '
+        f'width="{sponsor.width}" height="{sponsor.height}"></a>'
+        f'<p class="cr-sponsor-note">{html.escape(sponsor.note)}</p></li>'
+        for sponsor in sponsors
+    )
+    return (
+        f'<section class="cr-section" id="sponsors">{section_header("Sponsors", "sparkles", "var(--butter)")}'
+        f'<ul class="cr-sponsors">{items}</ul></section>'
+    )
+
+
 def supporters_html(tiers: list[Tier], by_tier: dict[str, list[Supporter]], images: Images) -> str:
     blocks = []
     for index, tier in enumerate(tiers):
@@ -578,7 +620,7 @@ def brand_button(source: Source) -> str:
     )
 
 
-def page_html(document: dict, contributors: Optional[list[Contributor]], by_tier: dict[str, list[Supporter]], tiers: list[Tier], images: Images) -> str:
+def page_html(document: dict, contributors: Optional[list[Contributor]], by_tier: dict[str, list[Supporter]], tiers: list[Tier], images: Images, sponsors: tuple[Sponsor, ...]) -> str:
     community = tuple(person for person in map(Person.read, document.get("community", [])) if person)
     roles = read_roles(document)
     repository = str(document.get("contributors", {}).get("repository", "crest-browser/Crest"))
@@ -589,7 +631,7 @@ def page_html(document: dict, contributors: Optional[list[Contributor]], by_tier
     return (
         head_html(
             "Crest Credits",
-            "The people who build Crest, help its community, contribute its code and support its work.",
+            "The people and organizations that build Crest, help its community and support its work.",
             PAGE_PATH,
             stylesheet=STYLESHEET,
             json_path=f"{PAGE_PATH}credits.json",
@@ -606,6 +648,7 @@ def page_html(document: dict, contributors: Optional[list[Contributor]], by_tier
       {people_section("community", "Community support", "people", "var(--sage)", community, images)}
       {contributors_html(contributors, repository, images)}
       {role_sections}
+      {sponsors_html(sponsors)}
     </div>
     {supporters_html(tiers, by_tier, images)}
   </main>
@@ -626,7 +669,7 @@ def read_roles(document: dict) -> list[Role]:
     return roles
 
 
-def credits_document(document: dict, contributors: Optional[list[Contributor]], by_tier: dict[str, list[Supporter]], tiers: list[Tier]) -> dict:
+def credits_document(document: dict, contributors: Optional[list[Contributor]], by_tier: dict[str, list[Supporter]], tiers: list[Tier], sponsors: tuple[Sponsor, ...]) -> dict:
     def person(value: Person) -> dict:
         return {"name": value.name, "links": [link.url for link in value.links]}
 
@@ -643,6 +686,18 @@ def credits_document(document: dict, contributors: Optional[list[Contributor]], 
             {"title": role.title, "people": [person(value) for value in role.people]}
             for role in read_roles(document)
             if role.people
+        ],
+        "sponsors": [
+            {
+                "name": sponsor.name,
+                "link": sponsor.link.url,
+                "image": sponsor.image,
+                "alt": sponsor.alt,
+                "width": sponsor.width,
+                "height": sponsor.height,
+                "note": sponsor.note,
+            }
+            for sponsor in sponsors
         ],
         "supporters": [
             {
@@ -678,13 +733,14 @@ def build(
     supporters = document.get("supporters", {})
     tiers = read_tiers(supporters)
     by_tier = resolve_supporters(supporters, tiers, patrons)
+    sponsors = tuple(sponsor for sponsor in map(Sponsor.read, document.get("sponsors", [])) if sponsor)
     if output.exists():
         shutil.rmtree(output)
     output.mkdir(parents=True)
     images = Images(output / "images", fetcher)
-    (output / "index.html").write_text(page_html(document, contributors, by_tier, tiers, images), encoding="utf-8")
+    (output / "index.html").write_text(page_html(document, contributors, by_tier, tiers, images, sponsors), encoding="utf-8")
     (output / "credits.json").write_text(
-        json.dumps(credits_document(document, contributors, by_tier, tiers), indent=2) + "\n", encoding="utf-8"
+        json.dumps(credits_document(document, contributors, by_tier, tiers, sponsors), indent=2) + "\n", encoding="utf-8"
     )
     return by_tier
 

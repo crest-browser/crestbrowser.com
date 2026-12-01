@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The credits page lists supporters only as the person allows."""
+"""The credits page lists sponsors and respects supporter preferences."""
 
 from __future__ import annotations
 
@@ -50,19 +50,51 @@ def patreon_page() -> dict:
 
 
 class CreditsPageTests(unittest.TestCase):
-    def build(self, supporters: dict) -> tuple[str, dict]:
+    def build(self, supporters: dict, *, sponsors: list[dict] | None = None) -> tuple[str, dict]:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         root = pathlib.Path(temporary.name)
-        document = json.loads((REPOSITORY_ROOT / "data" / "credits.json").read_text())
+        document = json.loads((REPOSITORY_ROOT / "data" / "credits.json").read_text(encoding="utf-8"))
         document["supporters"] = {**document["supporters"], **supporters}
+        if sponsors is not None:
+            document["sponsors"] = sponsors
         (root / "data").mkdir()
         (root / "data" / "credits.json").write_text(json.dumps(document))
         output = root / "credits"
         credits.build(
             root, output, contributors=[], patrons=credits.patrons_on_page(patreon_page()), fetcher=lambda _: None
         )
-        return (output / "index.html").read_text(), json.loads((output / "credits.json").read_text())
+        return (
+            (output / "index.html").read_text(encoding="utf-8"),
+            json.loads((output / "credits.json").read_text(encoding="utf-8")),
+        )
+
+    def test_sponsors_are_rendered_from_data_before_monthly_supporters(self) -> None:
+        sponsor = {
+            "name": "Tools & Co.",
+            "link": "https://tools.example/?via=crest&campaign=ci",
+            "image": "/assets/sponsors/tools.png",
+            "alt": 'CI powered by "Tools & Co."',
+            "width": 320,
+            "height": 80,
+            "note": "Tools & Co. sponsors <build checks>.",
+        }
+        page, document = self.build({}, sponsors=[sponsor])
+        self.assertLess(page.index('id="sponsors"'), page.index('id="supporters"'))
+        self.assertIn("<h2>Sponsors</h2>", page)
+        self.assertIn('href="https://tools.example/?via=crest&amp;campaign=ci" rel="sponsored noopener">', page)
+        self.assertIn(
+            '<img src="/assets/sponsors/tools.png" alt="CI powered by &quot;Tools &amp; Co.&quot;" width="320" height="80">',
+            page,
+        )
+        self.assertIn("Tools &amp; Co. sponsors &lt;build checks&gt;.", page)
+        self.assertEqual([sponsor], document["sponsors"])
+
+    def test_empty_sponsors_omit_the_section(self) -> None:
+        page, document = self.build({}, sponsors=[])
+        self.assertNotIn('id="sponsors"', page)
+        self.assertIn('id="supporters"', page)
+        self.assertEqual([], document["sponsors"])
 
     def test_hidden_supporters_never_appear_from_the_file_or_patreon(self) -> None:
         page, document = self.build({
