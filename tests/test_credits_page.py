@@ -118,6 +118,12 @@ class CreditsPageTests(unittest.TestCase):
             self.assertNotIn('id="sponsors"', page)
             self.assertEqual([], document["sponsors"])
 
+    def test_only_bitmap_images_from_other_sites_are_saved(self) -> None:
+        self.assertEqual("png", credits.image_extension(bytes.fromhex("89504e470d0a1a0a") + bytes(8)))
+        self.assertEqual("ico", credits.image_extension(bytes.fromhex("00000100") + bytes(8)))
+        self.assertIsNone(credits.image_extension(b'<svg xmlns="http://www.w3.org/2000/svg"><script>1</script></svg>'))
+        self.assertIsNone(credits.image_extension(b"<!doctype html><title>Not found</title>"))
+
     def test_empty_sponsors_omit_the_section(self) -> None:
         page, document = self.build({}, sponsors=[])
         self.assertNotIn('id="sponsors"', page)

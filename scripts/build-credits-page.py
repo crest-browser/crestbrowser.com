@@ -462,13 +462,14 @@ IMAGE_SIGNATURES = (
     (b"\xff\xd8\xff", "jpg"),
     (b"GIF8", "gif"),
     (b"\x00\x00\x01\x00", "ico"),
-    (b"<svg", "svg"),
 )
 
 
 def image_extension(body: bytes) -> Optional[str]:
     """The extension of the image format `body` holds, or nil when it holds
-    none the page shows, such as an error page."""
+    none the page saves, such as an error page. Only bitmaps are saved: an SVG
+    fetched from another site could carry script, and would be served from
+    this site."""
     if body[:4] == b"RIFF" and body[8:12] == b"WEBP":
         return "webp"
     return next((extension for signature, extension in IMAGE_SIGNATURES if body.startswith(signature)), None)
