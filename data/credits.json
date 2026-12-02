@@ -26,6 +26,15 @@
       "height": 252,
       "plate": "#0D1116",
       "note": "Sponsors the CI minutes that build and check changes to Crest."
+    },
+    {
+      "name": "TestingBot",
+      "link": "https://testingbot.com/",
+      "image": "/assets/sponsors/testingbot-logo-dark.png",
+      "alt": "TestingBot",
+      "width": 758,
+      "height": 144,
+      "note": "Sponsors access to its browser and mobile device testing cloud."
     }
   ],
   "supporters": {

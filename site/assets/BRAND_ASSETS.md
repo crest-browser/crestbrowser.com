@@ -60,6 +60,8 @@ app.
   Served from this site so pages make no third-party font requests.
 - `sponsors/blacksmith-ci-powered-by.png` — Blacksmith's supplied CI sponsorship
   badge, displayed on the credits page.
+- `sponsors/testingbot-logo-dark.png` — TestingBot's sponsor logo for dark
+  backgrounds, provided by its [open source program](https://testingbot.com/open-source).
 
 The surrounding labels and destinations identify third-party services (the App
 Store, TestFlight, GitHub, Reddit, Discord and Ko-fi) without implying
