@@ -43,7 +43,7 @@ jobs:
         run: python3 -m unittest discover -s website/tests
 
       - name: Export Crest's release history
-        run: python3 crest/Scripts/export-release-history.py --repository crest --output "$RUNNER_TEMP/release-history.json"
+        run: python3 crest/.config/mise/tasks/release/history.py --repository crest --output "$RUNNER_TEMP/release-history.json"
 
       - name: Build the release notes pages
         run: python3 website/scripts/build-release-pages.py --history "$RUNNER_TEMP/release-history.json"

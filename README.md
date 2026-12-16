@@ -49,7 +49,7 @@ from `site/assets/sponsors/`. The `credits.json` beside it lists the same credit
 
 ```sh
 git clone https://github.com/crest-browser/Crest.git ../Crest
-python3 ../Crest/Scripts/export-release-history.py --repository ../Crest --output build/release-history.json
+python3 ../Crest/.config/mise/tasks/release/history.py --repository ../Crest --output build/release-history.json
 python3 scripts/build-release-pages.py --history build/release-history.json
 python3 scripts/build-credits-page.py
 python3 -m http.server --directory site 4818
