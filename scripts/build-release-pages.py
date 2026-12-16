@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the product site's release notes from Crest's release history.
 
-Reads the JSON Crest's `Scripts/export-release-history.py` writes and renders
+Reads the JSON Crest's `release:history` writes and renders
 `site/releases/`, which is generated at deploy time and never committed:
 
 - `/releases/<platform>/<channel>/<version>/`: a release with everything that
@@ -520,7 +520,7 @@ def parse_arguments() -> argparse.Namespace:
         "--history",
         type=pathlib.Path,
         required=True,
-        help="the JSON Crest's Scripts/export-release-history.py writes",
+        help="the JSON Crest's release:history writes",
     )
     parser.add_argument(
         "--output",
