@@ -2,6 +2,7 @@
 site/guides/
 site/releases/
 site/credits/
+site/announcements/
 build/
 
 __pycache__/

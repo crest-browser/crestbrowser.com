@@ -1,0 +1,245 @@
+{
+  "artwork": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      800,
+      1600,
+      2400
+    ]
+  },
+  "share": {
+    "width": 1200,
+    "height": 630
+  },
+  "film": {
+    "width": 1920,
+    "height": 1080,
+    "seconds": 56.2
+  },
+  "poster": {
+    "width": 1920,
+    "height": 1080
+  },
+  "cards": {
+    "01-new-look": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "02-site-controls": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "03-site-controls-actions": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "04-chromium-158": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "05-intel-and-macos-15": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "06-setup": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "07-space-colors": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "08-hex-codes": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    }
+  },
+  "screenshots": {
+    "01-light-and-dark": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "02-selected-tab": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "03-site-controls": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "04-site-controls-edit-actions": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "05-site-controls-qr-code": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "06-site-controls-dark": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "07-setup-welcome": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "08-setup-your-space": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "09-setup-colors-icon": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "10-setup-spaces": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "11-setup-make-it-home": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "12-space-appearance": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "13-space-colors-icon": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "14-space-color-hex": {
+      "width": 2400,
+      "height": 1490,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "15-more-customization": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "16-command-palette": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "17-space-appearance-dark": {
+      "width": 2400,
+      "height": 1553,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    }
+  }
+}

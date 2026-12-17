@@ -26,13 +26,12 @@ import datetime
 import html
 import json
 import pathlib
-import re
 import shutil
 import sys
 from typing import Optional
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from site_page import FOOTER, SITE_URL, banner, head_html, header_html, icon  # noqa: E402
+from site_page import FOOTER, SITE_URL, banner, head_html, header_html, icon, inline, long_date, plain  # noqa: E402
 
 
 STYLESHEET = "/assets/releases.css?v=20261121-releases-2"
@@ -221,42 +220,6 @@ def read_history(path: pathlib.Path) -> dict[tuple[str, str], list[Release]]:
 
 
 # MARK: - Text
-
-
-INLINE = re.compile(r"\*\*(?P<strong>.+?)\*\*|`(?P<code>[^`]+)`|\[(?P<label>[^\]]+)\]\((?P<href>[^)\s]+)\)")
-
-
-def inline(text: str) -> str:
-    """Release-note text as HTML: bold, code and links; everything else escaped."""
-    parts = []
-    position = 0
-    for match in INLINE.finditer(text):
-        parts.append(html.escape(text[position : match.start()]))
-        if match.group("strong") is not None:
-            parts.append(f"<strong>{inline(match.group('strong'))}</strong>")
-        elif match.group("code") is not None:
-            parts.append(f"<code>{html.escape(match.group('code'))}</code>")
-        else:
-            href = match.group("href")
-            label = inline(match.group("label"))
-            if href.startswith(("https://", "http://", "/")):
-                parts.append(f'<a href="{html.escape(href)}">{label}</a>')
-            else:
-                parts.append(label)
-        position = match.end()
-    parts.append(html.escape(text[position:]))
-    return "".join(parts)
-
-
-def plain(text: str) -> str:
-    return INLINE.sub(lambda match: match.group("strong") or match.group("code") or match.group("label"), text)
-
-
-def long_date(day: Optional[str]) -> str:
-    if not day:
-        return ""
-    value = datetime.date.fromisoformat(day)
-    return f"{value:%B} {value.day}, {value.year}"
 
 
 def short_date(day: Optional[str]) -> str:

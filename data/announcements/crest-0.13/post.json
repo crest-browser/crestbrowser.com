@@ -1,0 +1,168 @@
+{
+  "title": "Crest 0.13: the Library and the Space manager",
+  "date": "2026-12-16",
+  "line": "The Library, the Space manager, a downloads pile, a smoother Mac, new Site Controls and the first alpha of Crest for Windows.",
+  "summary": "Crest 0.13.0 adds the Library, one timeline for a Space's history, archived tabs and downloads, with filters you can combine, on Mac, iPhone and iPad. On Mac, the Space manager lays every Space out as a card across the window, new downloads pile up on the Library button, Spaces slide the moment you pick one, and the sidebar's tabs and highlight, the command palette and Peek move smoothly at your display's full frame rate. Sync no longer closes tabs you meant to keep on your other devices, Crest writes far less to disk, Site Controls get a cleaner look, saved logins fill in Sub-Spaces and on websites you added to a login, and Chromium is updated with the latest security fixes.",
+  "tone": "coral",
+  "releaseNotes": "/releases/mac/stable/0.13.0/",
+  "artwork": {
+    "alt": "Crest 0.13 update artwork: the Library in three sidebar views, the Space manager with five Space cards, the download list, three Space sidebars fanned out, Site Controls, Crest for Windows with an Alpha badge, and Chromium 159."
+  },
+  "film": {
+    "label": "The Crest 0.13 update video"
+  },
+  "cards": [
+    {
+      "name": "01-library",
+      "alt": "The Library in the sidebar on History, a grid of today's pages with their icons, on a coral block",
+      "caption": "The Library brings a Space's history, archived tabs and downloads together on one timeline. On Mac, open it from the Library button at the foot of the sidebar."
+    },
+    {
+      "name": "02-library-downloads",
+      "alt": "The Library on Downloads, a grid showing each file whole: a PDF, a photo, a brand board and a text file, on a coral block",
+      "caption": "All, History, Archive and Downloads sit right under the Library's search, and each view slides in the way Spaces do. Downloads show the whole of each file."
+    },
+    {
+      "name": "03-library-rows",
+      "alt": "The Library on All in rows: pages with their visits and downloads with their sizes, under a Today heading, on a coral block",
+      "caption": "Show the Library in rows or in a grid of pictures. Each day of the past week is named, with its date beside it."
+    },
+    {
+      "name": "04-library-filters",
+      "alt": "The Filter History flyout with Website, Date, Title, URL and Visits, on a coral block",
+      "caption": "Filters opens a compact flyout. Combine filters by site, date and more, then clear just the matching records in the current view."
+    },
+    {
+      "name": "05-library-date-range",
+      "alt": "The Custom Range calendar with December 9 to 15 picked, on a coral block",
+      "caption": "Pick a date range on a calendar. Remove a filter with the × on its chip."
+    },
+    {
+      "name": "06-library-filtered",
+      "alt": "History filtered to Dec 9 to 15, with a chip for the range and the days named above their visits, on a coral block",
+      "caption": "A filtered History keeps its day headings, and the range sits in a chip above the list."
+    },
+    {
+      "name": "07-space-manager",
+      "alt": "The Space manager with five Spaces as coloured cards across the window: Work, Personal, Studio, Travel and Reading, on a sky block",
+      "caption": "The Space manager lays every Space out as a card across the window. Open it from the Library, from Settings or with Option-Command-S. Drag a card by its grabber to reorder."
+    },
+    {
+      "name": "08-space-manager-animation",
+      "alt": "The Space manager's Animation slider between Instant and Normal, on a sky block",
+      "caption": "The Space manager's options set how fast it comes and goes, or have it appear at once."
+    },
+    {
+      "name": "09-download-pile",
+      "alt": "The sidebar's Library button with a pile of new downloads on it, on a butter block",
+      "caption": "New downloads pile up on the Library button, newest on top, until you look at them. Click the top file to open it, or drag it to a folder, a page or another app."
+    },
+    {
+      "name": "10-latest-downloads",
+      "alt": "The list that rises from the Library button: Open Library, then a PDF, a photo and a text file, on a butter block",
+      "caption": "Rest the pointer on the Library button and your latest downloads rise into a list, each ready to open or drag out."
+    },
+    {
+      "name": "11-space-switching",
+      "alt": "A Crest window on the Travel Space, its colors changed with the Space, on a sage block",
+      "caption": "Picking a Space slides to it at once, and quick picks keep sliding. The window's colors, address field and sidebar controls change as it slides."
+    },
+    {
+      "name": "12-sidebar-highlight",
+      "alt": "The sidebar with the highlight landed on a pinned tab at the top, on a sage block",
+      "caption": "The sidebar's highlight glides from tab to tab and into the pin you pick. Prefer it still? Turn off Animate the highlight when switching tabs in Appearance."
+    },
+    {
+      "name": "13-site-controls",
+      "alt": "Site Controls for en.wikipedia.org: the site leads, actions as icons, then Ads and trackers, Reader and Translate tiles, on an ink block",
+      "caption": "Site Controls have more room and Crest's own look. Ads and trackers is one tile, like Reader and Translate: press it to switch blocking for the site."
+    },
+    {
+      "name": "14-windows-alpha",
+      "alt": "Crest for Windows on NASA's Astronomy Picture of the Day in a teal Work Space, with an Alpha badge, on a slate block",
+      "caption": "Crest for Windows is here as an alpha: Spaces, the Library and the Space manager, matched to the Mac."
+    },
+    {
+      "name": "15-windows-library",
+      "alt": "The Library in Crest for Windows on All: archived tabs, downloads and a history entry in a grid, beside a Wikipedia page, on a slate block",
+      "caption": "The Library on Windows: All, History, Archive and Downloads under its search, with archived tabs, downloads and history on one timeline."
+    },
+    {
+      "name": "16-windows-space-manager",
+      "alt": "The Space manager in Crest for Windows: Work, Home and Travel as cards across the window, with a New Space card, on a slate block",
+      "caption": "The Space manager on Windows lays every Space out as a card across the window, with New Space beside them."
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01-library-history",
+      "alt": "The Library in the sidebar on History, in rows: OpenStreetMap, Harbor, Yellowstone National Park, GitHub and Wikipedia pages with their sites and visits, under Today, beside a Wikipedia article",
+      "caption": "The Library brings a Space's history, archived tabs and downloads together. History in rows shows each page with its site and visits."
+    },
+    {
+      "name": "02-library-downloads",
+      "alt": "The Library on Downloads in a grid: a CSV, a PDF itinerary, a brand board, a packing list, a photo and a field guide, each shown whole",
+      "caption": "Downloads in the grid show the whole of each file, a text file as a page."
+    },
+    {
+      "name": "03-library-all",
+      "alt": "The Library on All in a grid: pages, downloads and archived tabs together under Today, with badges on each picture",
+      "caption": "All puts pages, archived tabs and downloads on one timeline. A page in both History and Archive shows once, with both badges."
+    },
+    {
+      "name": "04-library-filters",
+      "alt": "The Filter History flyout beside the Library, with Website, Date, Title, URL and Visits",
+      "caption": "Filters combine by site, date and more, and Clear removes just the matching records in the view you are in."
+    },
+    {
+      "name": "05-library-date-range",
+      "alt": "The Custom Range calendar beside the Library with December 9 to 15 picked",
+      "caption": "Dates are picked on a calendar."
+    },
+    {
+      "name": "06-library-filtered",
+      "alt": "History filtered to December 9 to 15, with a chip for the range and the days named above their visits",
+      "caption": "A filtered History keeps its day headings, and the range sits in a chip above the list."
+    },
+    {
+      "name": "07-space-manager",
+      "alt": "The Space manager with five Spaces as cards across the window: Work, Personal, Studio, Travel and Reading, with New Space and Done in its bar",
+      "caption": "The Space manager lays every Space out as a card across the window. Drag a card by its grabber to reorder, or drop tabs onto any Space."
+    },
+    {
+      "name": "08-space-manager-options",
+      "alt": "The Space manager with its options open, showing an Animation slider between Instant and Normal",
+      "caption": "Its options set how fast the Space manager comes and goes, or have it appear at once."
+    },
+    {
+      "name": "09-latest-downloads",
+      "alt": "The sidebar with the list that rises from the Library button: Open Library, then a brand board, a PDF itinerary and a CSV, each completed",
+      "caption": "Rest the pointer on the Library button and your latest downloads rise into a list, each ready to open or drag out."
+    },
+    {
+      "name": "10-site-controls",
+      "alt": "Site Controls open over a Wikipedia article: en.wikipedia.org leads, four action icons, Ads and trackers set to Balanced, Reader and Translate tiles, Zoom and more",
+      "caption": "Site Controls have more room and Crest's own look. Ads and trackers is one tile, like Reader and Translate."
+    },
+    {
+      "name": "11-windows-alpha",
+      "alt": "Crest for Windows in a teal Work Space on NASA's Astronomy Picture of the Day, with a Night Sky folder in the sidebar",
+      "caption": "Crest for Windows alpha, on the same core as the Mac app."
+    },
+    {
+      "name": "12-windows-library",
+      "alt": "The Library in Crest for Windows on All, with archived tabs, downloads and history in a grid beside a Wikipedia article",
+      "caption": "The Library on Windows, with All, History, Archive and Downloads under its search."
+    },
+    {
+      "name": "13-windows-space-manager",
+      "alt": "The Space manager in Crest for Windows with Work, Home and Travel as cards and a New Space card",
+      "caption": "The Space manager on Windows lays every Space out as a card across the window."
+    },
+    {
+      "name": "14-windows-downloads",
+      "alt": "Crest for Windows with the latest downloads list over the sidebar: Open Library, a PNG, a PDF and a text file",
+      "caption": "Latest downloads on Windows rise from the Library button too."
+    }
+  ]
+}

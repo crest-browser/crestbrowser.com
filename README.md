@@ -6,8 +6,9 @@ The website for [Crest](https://github.com/crest-browser/Crest), served at
 | Folder | What it holds |
 | --- | --- |
 | `site/` | The pages, styles and assets, published as they are |
-| `scripts/` | The generators for the release notes and credits pages |
+| `scripts/` | The generators for the release notes, announcements and credits pages |
 | `data/credits.json` | The people, sponsors and supporters the credits page lists |
+| `data/announcements/` | One folder per announcement: its words and captions |
 | `marketing/` | The App Store listing text |
 | `tests/` | Checks the deploy runs before it publishes |
 
@@ -17,11 +18,39 @@ The website for [Crest](https://github.com/crest-browser/Crest), served at
 it after each release. It checks out Crest, then:
 
 1. exports Crest's release history and renders `/releases/` from it,
-2. builds `/credits/` from `data/credits.json`, GitHub's contributor list and Patreon,
-3. builds the Help Center from Crest's `HelpCenter/` into `/guides/`,
-4. publishes `site/` to GitHub Pages.
+2. renders `/announcements/` and its feed from `data/announcements/`,
+3. builds `/credits/` from `data/credits.json`, GitHub's contributor list and Patreon,
+4. builds the Help Center from Crest's `HelpCenter/` into `/guides/`,
+5. publishes `site/` to GitHub Pages.
 
 Release notes and Help Center articles are written in Crest, not here.
+
+## Announcements
+
+`/announcements/` lists each release's announcement, newest first, and
+`/announcements/feed.xml` carries them as an Atom feed. A post is a folder in
+`data/announcements/`, named for its address:
+
+- `post.json` holds the title, the day (`YYYY-MM-DD`), the one line the list
+  shows, the opening paragraph (the release's summary), a `tone` (`sky`,
+  `butter`, `coral`, `sage`, `slate` or `ink`), the release notes page, and the
+  alt text and captions of the artwork, the video, the cards and the screenshots.
+- `changes.md` holds what changed: `## Section` headings over
+  `- **Lead.** text` items, with details indented under an item.
+
+To add one, copy the last post's folder, change the words, then make its media
+once on your own machine (it needs Pillow and ffmpeg) and commit what it writes
+to `site/assets/announcements/<slug>/`:
+
+```sh
+python3 scripts/prepare-announcement-media.py crest-0.14 \
+  --artwork release-artwork.png --film update.mp4 --poster poster.jpg \
+  --cards renders/cards --screenshots gallery
+```
+
+It turns the pictures into WebP at the widths the pages use, the video into
+silent H.264, and the artwork into the picture links show when they're shared.
+Keep a post's media well under 25 MB.
 
 ## Credits
 
@@ -51,6 +80,7 @@ from `site/assets/sponsors/`. The `credits.json` beside it lists the same credit
 git clone https://github.com/crest-browser/Crest.git ../Crest
 python3 ../Crest/.config/mise/tasks/release/history.py --repository ../Crest --output build/release-history.json
 python3 scripts/build-release-pages.py --history build/release-history.json
+python3 scripts/build-announcement-pages.py
 python3 scripts/build-credits-page.py
 python3 -m http.server --directory site 4818
 ```

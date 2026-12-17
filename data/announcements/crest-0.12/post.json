@@ -1,0 +1,163 @@
+{
+  "title": "Crest 0.12: autofill and Picture in Picture",
+  "date": "2026-12-04",
+  "line": "Passwords and autofill, one Picture in Picture player, faster page loading, your own app icon, Tidy and sites before search.",
+  "summary": "Crest 0.12 rebuilds passwords and autofill: logins, one-time codes, addresses and payment cards fill from one popup, and Settings › Autofill keeps them in order. On Mac, Picture in Picture is one player for both engines that floats a video only while it plays, pages open behind a quiet Space-tinted shimmer, swiping back returns to the tab that opened a page, and you can color your own app icon. Tidy sorts loose tabs into Groups by topic, closing a tab goes back only to tabs that are still loaded, and the sidebar stays smooth with thousands of tabs.",
+  "tone": "sky",
+  "releaseNotes": "/releases/mac/stable/0.12.0/",
+  "artwork": {
+    "alt": "Crest 0.12 update artwork: Passwords with the sign-in popup and Use Strong Password, Picture in Picture's player, the custom app icon in light and dark, Tidy's Groups, Sites first in the command palette, page loading, and a saved payment card."
+  },
+  "film": {
+    "label": "The Crest 0.12 update video"
+  },
+  "cards": [
+    {
+      "name": "01-autofill",
+      "alt": "Autofill in Settings with the Work Space's saved passwords, on a coral block",
+      "caption": "Settings › Passwords is now Autofill, with each Space's passwords and your addresses and payment cards. The list searches, sorts and marks reused and weak passwords."
+    },
+    {
+      "name": "02-login-popup",
+      "alt": "A sign-in page's Email field with a popup listing two saved logins, on a coral block",
+      "caption": "Click a username, email or password field on Mac or iPad, and one popup opens under it with the site's logins. Choose one with the arrow keys and Return."
+    },
+    {
+      "name": "03-strong-passwords",
+      "alt": "A new account's Password field with Use Strong Password and Random with Symbols, on a coral block",
+      "caption": "Strong passwords follow the site's rules for length and characters, and where the site allows, they're three easy-to-type groups. Draw another with one click."
+    },
+    {
+      "name": "04-one-time-codes",
+      "alt": "A two-step verification page with a popup offering the live code, on a coral block",
+      "caption": "Passwords can make one-time codes. Set one up from the site's QR code, a pasted key or link, and Crest offers the live code in the code field, split fields too."
+    },
+    {
+      "name": "05-addresses-and-cards",
+      "alt": "A checkout form with the address filled and a popup offering a saved Visa card, on a coral block",
+      "caption": "Crest fills addresses and cards into whole forms, menus included, and offers to save new ones. A card fills only after Touch ID or your device password."
+    },
+    {
+      "name": "06-picture-in-picture",
+      "alt": "The Picture in Picture player with its controls and timeline, on a sky block",
+      "caption": "On Mac, Picture in Picture is one Crest player in WebKit and Chromium Spaces. Drag it, flick it toward a corner, or resize it from any edge or corner."
+    },
+    {
+      "name": "07-page-loading",
+      "alt": "An illustrated page with its content painted and a slim progress line, on an ink block",
+      "caption": "On Mac, pages appear as soon as they first paint. A slim line shows progress, and a page that takes a moment shimmers in its Space's tint instead of a spinner."
+    },
+    {
+      "name": "08-app-icon-colors",
+      "alt": "Appearance in Settings with the Custom app icon's color wheel, on a butter block",
+      "caption": "Choose Custom under App icon to give Crest's banners your own colors, on a color wheel that shows the icon as you go, or shuffle for a new set."
+    },
+    {
+      "name": "09-app-icon",
+      "alt": "The custom app icon in violet, in light and dark, on a butter block",
+      "caption": "Your icon in light and dark. A new Appearance choice keeps it either way, and the Dock keeps showing your icon after Crest quits."
+    },
+    {
+      "name": "10-tidy",
+      "alt": "The sidebar with open tabs sorted into Planets, Baked Goods and Portugal Groups, on a sage block",
+      "caption": "Tidy sorts a Space's loose open tabs into Groups named for their topic, using Apple Intelligence on the device. Turn it on in Settings › Tabs."
+    },
+    {
+      "name": "11-sites-first",
+      "alt": "The command palette for \"jupiter\" with the open Jupiter tab above Search Google, on a slate block",
+      "caption": "Turn on Sites before search, and one typed word leads with the best matching site you know, such as an open, pinned or saved tab, with the search right below it."
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01-autofill-passwords",
+      "alt": "Autofill in Settings with the Work Space's saved passwords, filters for 1 with codes, 2 Reused and 1 Weak, and logins for Stripe, GitHub, Linear, Harbor, Vercel, Dropbox and Figma, each with its site's icon",
+      "caption": "Settings › Passwords is now Autofill, with each Space's passwords and your addresses and payment cards. Saved passwords show each site's own icon, and the list searches, sorts and filters codes, reused and weak passwords."
+    },
+    {
+      "name": "02-password-detail",
+      "alt": "The GitHub login with its Space, the hidden password with Reveal Password and Copy Password, Saved for https://github.com, Change Password on Website and the code 476 609 counting down",
+      "caption": "A password opens in an editor with its Space, the password behind Reveal and Copy, its websites, Change Password on Website and its live one-time code."
+    },
+    {
+      "name": "03-set-up-code",
+      "alt": "Set Up Code with Scan This Page for github.com, Choose Image, a pasted setup link and the code 405 531 with 14 seconds left",
+      "caption": "Set Up Code finds the QR code on the page, reads one from an image, or takes a pasted key or link, and shows the live code before you add it."
+    },
+    {
+      "name": "04-login-popup",
+      "alt": "Harbor's sign-in page with a popup under the Email field listing two Harbor logins and Passwords at the bottom",
+      "caption": "Clicking a username, email or password field opens one popup under it with the site's logins, and Passwords at the bottom opens Settings."
+    },
+    {
+      "name": "05-strong-password",
+      "alt": "Harbor's create account page with a popup under Password offering Use Strong Password and Random with Symbols, each with the site's rules and a button to draw another",
+      "caption": "On a new account, Use Strong Password shows the password it will fill and the site's rules, here at least 12 characters with only hyphens allowed, and draws another with one click."
+    },
+    {
+      "name": "06-code-offer",
+      "alt": "Harbor's two-step verification page with a popup under the first box offering the code 903 076 for alex.rivera@example.com",
+      "caption": "A code field offers the login's live one-time code."
+    },
+    {
+      "name": "07-code-filled",
+      "alt": "The same page with 9 0 3 0 7 6 filled one digit per box above Verify",
+      "caption": "And the code fills across split fields."
+    },
+    {
+      "name": "08-address-offer",
+      "alt": "Harbor's checkout page with a popup under Full name offering the Home address for Alex Rivera",
+      "caption": "Addresses fill whole forms, menus included."
+    },
+    {
+      "name": "09-card-offer",
+      "alt": "The checkout page with the address filled and a popup under Card number offering the Everyday Visa ending 4242",
+      "caption": "A card fills only after Touch ID or your device password."
+    },
+    {
+      "name": "10-payment-cards",
+      "alt": "Payment Cards in Autofill, shared with all Spaces, showing the Everyday Visa ending 4242 and Add Card",
+      "caption": "Addresses and payment cards are shared by every Space."
+    },
+    {
+      "name": "11-save-offer",
+      "alt": "Harbor's welcome page with a Save password offer in the top right for sam.lee@example.com in the Work Space, with Not Now and Save",
+      "caption": "Offers to save a password, address or card appear in the top right, where notices do."
+    },
+    {
+      "name": "12-not-now-key",
+      "alt": "The address field for localhost:8765/welcome with a key button beside the address",
+      "caption": "Not Now leaves a key in the address field, so you can still save."
+    },
+    {
+      "name": "13-picture-in-picture",
+      "alt": "The Picture in Picture player floating over a Harbor article, with Close, Return to Tab and Settings, skip back, pause and skip forward, and a timeline at 0:49 with 0:10 left",
+      "caption": "Picture in Picture is one Crest player in WebKit and Chromium Spaces: Close, Return to Tab and Settings on top, skip back, play and skip forward in the middle, and a timeline with elapsed and remaining time."
+    },
+    {
+      "name": "14-picture-in-picture-settings",
+      "alt": "Picture in Picture in Settings with a preview of the player, Show border, Square corners, When switching tabs, When switching apps, When leaving Crest's desktop, Float muted videos and Return video when its tab regains focus",
+      "caption": "Settings previews the player's border and corners, and chooses when videos float and return to their tabs."
+    },
+    {
+      "name": "15-page-loading",
+      "alt": "The top of a loading page with a thin progress line under the address bar",
+      "caption": "A slim line at the top shows a page's progress."
+    },
+    {
+      "name": "16-custom-app-icon",
+      "alt": "Appearance in Settings with the App icon choices and the Custom color popover open, showing a violet icon above a color wheel, swatches and the hex code #987ACB, with Colors and the System, Light and Dark choices below",
+      "caption": "Custom gives Crest's banners your own colors, on a color wheel that shows the icon as you go. Colors shuffles a new set, and Appearance keeps the icon light or dark."
+    },
+    {
+      "name": "17-tidy",
+      "alt": "The sidebar after Tidy, with open tabs sorted into Planets, Baked Goods and Portugal Groups",
+      "caption": "Tidy sorts a Space's loose open tabs into Groups named for their topic, using Apple Intelligence on the device."
+    },
+    {
+      "name": "18-sites-before-search",
+      "alt": "The command palette for \"jupiter\", with the open Jupiter tab first as Switch to Tab, then Search Google",
+      "caption": "With Sites before search on, one typed word leads with the best matching site you know, with the search right below it."
+    }
+  ]
+}

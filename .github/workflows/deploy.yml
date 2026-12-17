@@ -48,6 +48,9 @@ jobs:
       - name: Build the release notes pages
         run: python3 website/scripts/build-release-pages.py --history "$RUNNER_TEMP/release-history.json"
 
+      - name: Build the announcements
+        run: python3 website/scripts/build-announcement-pages.py
+
       - name: Build the credits page
         env:
           GITHUB_TOKEN: ${{ github.token }}

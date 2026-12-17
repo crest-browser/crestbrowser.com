@@ -1,0 +1,143 @@
+{
+  "title": "Crest 0.11: a new look",
+  "date": "2026-11-23",
+  "line": "A new look, Site Controls, Chromium 158, Intel Macs and macOS 15, a new setup and Space colors.",
+  "summary": "Crest 0.11 has a new look: a new mark and app icons, warm paper, Crest blue and the Allo typeface. It brings Site Controls to Mac, iPhone and iPad, a new setup, and Space looks made from a template, colors and an icon. Crest for Mac now runs on Intel Macs and on macOS 15 Sequoia, with Chromium 158.",
+  "tone": "butter",
+  "releaseNotes": "/releases/mac/stable/0.11.0/",
+  "artwork": {
+    "alt": "Crest 0.11 update artwork: Site Controls and its Edit Actions page, Chromium 158 with 204 upstream security fixes, macOS 15 Sequoia, the Allo typeface, the new app icons in light and dark, setup beside its live preview, and Space colors."
+  },
+  "film": {
+    "label": "The Crest 0.11 update video"
+  },
+  "cards": [
+    {
+      "name": "01-new-look",
+      "alt": "A new look: the light and dark app icons above the Crest Studio page, split diagonally between light and dark mode",
+      "caption": "A new mark and app icons, warm paper, Crest blue kept for actions, and Allo, Crest's new rounded typeface, in light and dark."
+    },
+    {
+      "name": "02-site-controls",
+      "alt": "Site Controls for crestbrowser.com on a coral block",
+      "caption": "Site Controls gather the page's actions and the site's settings in one place, on Mac, iPhone and iPad: ads and trackers, Translate, zoom, permissions and more."
+    },
+    {
+      "name": "03-site-controls-actions",
+      "alt": "Edit Actions in Site Controls, with Copy Link, Share, Pin and Find in the four slots",
+      "caption": "Pick the actions on top of Site Controls. Drag actions in, out and along the row, or choose them in Edit. Each device keeps its own."
+    },
+    {
+      "name": "04-chromium-158",
+      "alt": "Chromium 158 in giant type on an ink block",
+      "caption": "Crest's Chromium engine moves to Chromium 158.0.8127.37, with 204 upstream security fixes, six of them critical."
+    },
+    {
+      "name": "05-intel-and-macos-15",
+      "alt": "Intel and macOS 15 with a giant 15 on a butter block",
+      "caption": "Crest for Mac now runs on Intel Macs as well as Apple silicon, on macOS 15 Sequoia and later, from one universal download."
+    },
+    {
+      "name": "06-setup",
+      "alt": "Setup's Your Space step beside its live preview, on a sage block",
+      "caption": "Setup is a short walkthrough on Crest's navy, beside a live preview of your window: your first Space's template, colors and icon, more Spaces, then Make It Home."
+    },
+    {
+      "name": "07-space-colors",
+      "alt": "The Work Space's settings with Background and Accent, color sets and crests, on a slate block",
+      "caption": "Start a Space's look from a template, then choose its colors and icon separately. Colors take a preset, the color wheel or a hex code, and the icon keeps them."
+    },
+    {
+      "name": "08-hex-codes",
+      "alt": "The Background color popover with its hex field, on a slate block",
+      "caption": "Give any Space color an exact hex code, or pick it with the system color picker."
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01-light-and-dark",
+      "alt": "The Work Space's appearance page in Settings, its top-left half in light mode on warm paper and its bottom-right half in dark mode on black",
+      "caption": "The same window in light and dark: the Crest Studio page in Settings, split on a 45° line between two captures taken at the same size and scroll."
+    },
+    {
+      "name": "02-selected-tab",
+      "alt": "crestbrowser.com open in Crest, with its tab selected in white in the sidebar",
+      "caption": "The selected tab is a sheet of translucent white."
+    },
+    {
+      "name": "03-site-controls",
+      "alt": "Site Controls for crestbrowser.com: Copy Link, Share, Pin and Find on top, Ads and trackers, Translate, Zoom, Permissions, Opens in Chromium, Site Data, Downloads and More Actions",
+      "caption": "Site Controls open from the button in the address field, with the page and its Space on top, then your actions, extensions, ads and trackers, Reader, Translate, zoom and the site's settings."
+    },
+    {
+      "name": "04-site-controls-edit-actions",
+      "alt": "Edit Actions with slots 1 to 4 holding Copy Link, Share, Pin and Find, above the Copy and Share and Export actions",
+      "caption": "Edit Actions picks the actions on top. Drag actions in, out and along the row."
+    },
+    {
+      "name": "05-site-controls-qr-code",
+      "alt": "Site Controls showing a QR code for crestbrowser.com with Copy Link below it",
+      "caption": "Show QR Code, new in the menu bar and the command palette, shows the page's address as a QR code."
+    },
+    {
+      "name": "06-site-controls-dark",
+      "alt": "Site Controls for crestbrowser.com on a warm charcoal in dark mode",
+      "caption": "Site Controls in dark mode."
+    },
+    {
+      "name": "07-setup-welcome",
+      "alt": "Welcome to Crest on navy, with Bring Tabs, Your Space, Spaces and Make It Home chips",
+      "caption": "Setup lies on Crest's navy in light and dark mode, and opens on a full welcome with its four steps as colored chips."
+    },
+    {
+      "name": "08-setup-your-space",
+      "alt": "Setup's Your Space step with the Simple and Heraldic templates, the Crest template chosen, beside a preview of the Work Space",
+      "caption": "Your Space starts with templates, each a full set of icon and colors, beside a live preview of the window you're building."
+    },
+    {
+      "name": "09-setup-colors-icon",
+      "alt": "Setup's Your Space step showing Background and Accent wells, presets, and the Crest, Symbol and Emoji icon choices",
+      "caption": "Below the templates, the colors and the icon refine the Space, each on its own."
+    },
+    {
+      "name": "10-setup-spaces",
+      "alt": "Setup's Spaces step listing Work and Personal, each with Add Sub-Space",
+      "caption": "Spaces lists each Space, and any Space can get a Sub-Space before you start browsing."
+    },
+    {
+      "name": "11-setup-make-it-home",
+      "alt": "Setup's Make It Home step with Default browser, Search and Ad Blocking",
+      "caption": "Make It Home sets Crest as your default browser and chooses its search and ad blocking."
+    },
+    {
+      "name": "12-space-appearance",
+      "alt": "The Work Space's appearance in Settings with its preview and the Simple and Heraldic templates",
+      "caption": "A Space's appearance reads template, then colors, then icon."
+    },
+    {
+      "name": "13-space-colors-icon",
+      "alt": "The Work Space's Colors with Background and Accent wells and presets, above the Icon choices with the Simple crests",
+      "caption": "Colors are a Background and an Accent with presets."
+    },
+    {
+      "name": "14-space-color-hex",
+      "alt": "The Background color popover with the color wheel, brightness and texture, swatches and the hex field reading #172238",
+      "caption": "Any color takes an exact hex code in its popover, or the system color picker."
+    },
+    {
+      "name": "15-more-customization",
+      "alt": "More Customization with a back button, the crest's Field, Band, Emblem, Border and Edge colors, and sidebar patterns",
+      "caption": "More Customization opens as its own page, with the crest's colors at the top and the sidebar patterns below."
+    },
+    {
+      "name": "16-command-palette",
+      "alt": "The command palette for \"webkit\", with the pinned WebKit tab first, then Search Google, the saved WebKit for SwiftUI tab and matching actions",
+      "caption": "One word that names a pinned or open tab, or a site you use, puts it first, above Search. A phrase searches first."
+    },
+    {
+      "name": "17-space-appearance-dark",
+      "alt": "The Work Space's appearance in dark mode, in black and charcoal",
+      "caption": "Settings in dark mode is drawn in black and charcoal."
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "artwork": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      800,
+      1600,
+      2400
+    ]
+  },
+  "share": {
+    "width": 1200,
+    "height": 630
+  },
+  "film": {
+    "width": 1920,
+    "height": 1080,
+    "seconds": 72.7
+  },
+  "poster": {
+    "width": 1920,
+    "height": 1080
+  },
+  "cards": {
+    "01-library": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "02-library-downloads": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "03-library-rows": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "04-library-filters": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "05-library-date-range": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "06-library-filtered": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "07-space-manager": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "08-space-manager-animation": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "09-download-pile": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "10-latest-downloads": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "11-space-switching": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "12-sidebar-highlight": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "13-site-controls": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "14-windows-alpha": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "15-windows-library": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "16-windows-space-manager": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    }
+  },
+  "screenshots": {
+    "01-library-history": {
+      "width": 2400,
+      "height": 1350,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "02-library-downloads": {
+      "width": 2400,
+      "height": 1350,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "03-library-all": {
+      "width": 2400,
+      "height": 1350,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "04-library-filters": {
+      "width": 2400,
+      "height": 1298,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "05-library-date-range": {
+      "width": 2400,
+      "height": 1298,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "06-library-filtered": {
+      "width": 2400,
+      "height": 1350,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "07-space-manager": {
+      "width": 2400,
+      "height": 1350,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "08-space-manager-options": {
+      "width": 2400,
+      "height": 1350,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "09-latest-downloads": {
+      "width": 580,
+      "height": 1800,
+      "widths": [
+        580
+      ]
+    },
+    "10-site-controls": {
+      "width": 2400,
+      "height": 1350,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "11-windows-alpha": {
+      "width": 2400,
+      "height": 1500,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "12-windows-library": {
+      "width": 2400,
+      "height": 1500,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "13-windows-space-manager": {
+      "width": 2400,
+      "height": 1500,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "14-windows-downloads": {
+      "width": 2400,
+      "height": 1500,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    }
+  }
+}
