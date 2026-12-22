@@ -102,6 +102,11 @@
         "tier": "supporter"
       },
       {
+        "name": "Chao Chase",
+        "source": "ko-fi",
+        "tier": "supporter"
+      },
+      {
         "name": "Chris F",
         "patreon": "cfc09d4d-1d84-4526-a582-3b40bd2058c2",
         "tier": "supporter"
@@ -153,6 +158,11 @@
       },
       {
         "name": "Patrick McCarron",
+        "source": "ko-fi",
+        "tier": "supporter"
+      },
+      {
+        "name": "sven",
         "source": "ko-fi",
         "tier": "supporter"
       },
