@@ -4,10 +4,11 @@
 Reads the JSON Crest's `release:history` writes and renders
 `site/releases/`, which is generated at deploy time and never committed:
 
-- `/releases/<platform>/<channel>/<version>/`: a release with everything that
-  changed in it, and the releases before it as rows that open their own pages.
-  Every release of a channel has one.
-- `/releases/<platform>/<channel>/` and `/releases/<platform>/`: the latest page.
+- `/releases/<platform>/<channel>/<version>/`: one release, alone, with everything
+  that changed in it. Every release of a channel has one.
+- `/releases/<platform>/<channel>/`: the channel's timeline, every release in
+  full, newest first. A release's version is its anchor there.
+- `/releases/<platform>/` is the timeline of the platform's first channel, and
   `/releases/` is the Mac's Stable channel.
 - `release.json` beside each release page, for Crest's own What's New.
 - `index.json`, which the site's 404 page reads to send an address for a version
@@ -34,7 +35,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from site_page import FOOTER, SITE_URL, banner, head_html, header_html, icon, inline, long_date, plain  # noqa: E402
 
 
-STYLESHEET = "/assets/releases.css?v=20261121-releases-2"
+STYLESHEET = "/assets/releases.css?v=20261121-releases-3"
 # The release history format this script reads.
 HISTORY_SCHEMA = 1
 
@@ -63,6 +64,11 @@ class Channel:
     @property
     def color(self) -> str:
         return f"var(--{self.tone})"
+
+    @property
+    def path(self) -> str:
+        """The channel's timeline."""
+        return f"/releases/{self.platform}/{self.slug}/"
 
 
 @dataclass(frozen=True)
@@ -119,7 +125,12 @@ class Release:
 
     @property
     def path(self) -> str:
-        return f"/releases/{self.channel.platform}/{self.channel.slug}/{self.version}/"
+        return f"{self.channel.path}{self.version}/"
+
+    @property
+    def timeline_path(self) -> str:
+        """The release's place in its channel's timeline."""
+        return f"{self.channel.path}#{self.version}"
 
     def write_up_sections(self) -> list[tuple[str, list[str]]]:
         return [(section, list(items)) for section, items in self.write_up.sections] if self.write_up else []
@@ -143,8 +154,6 @@ ICONS = {
     ),
     "phone": icon('<rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/>'),
     "windows": icon('<path d="M3 5.5 21 3v18L3 18.5zM11 4.4v15.2M3 12h18"/>'),
-    "arrow-left": icon('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
-    "arrow-right": icon('<path d="M5 12h14M13 6l6 6-6 6"/>'),
 }
 
 # MARK: - Catalog of channels
@@ -192,10 +201,6 @@ PLATFORMS = (
     ),
 )
 
-# How many earlier releases a page lists below its own.
-EARLIER_RELEASES = 10
-
-
 # MARK: - Release history
 
 
@@ -229,6 +234,11 @@ def short_date(day: Optional[str]) -> str:
     return f"{value:%b} {value.day}"
 
 
+def month_name(month: str) -> str:
+    """A `YYYY-MM` month as its name and year."""
+    return f"{datetime.date.fromisoformat(f'{month}-01'):%B %Y}"
+
+
 def time_element(day: Optional[str], text: str) -> str:
     return f'<time datetime="{day}">{text}</time>' if day else ""
 
@@ -250,72 +260,67 @@ def platform_named(slug: str) -> Platform:
 # MARK: - Rendering
 
 
-def group_html(category: Category, items: list[str]) -> str:
+def group_html(category: Category, items: list[str], level: int) -> str:
     rows = "".join(f"<li>{inline(item)}</li>" for item in items)
     return (
         f'<section class="rn-group" style="--rn-color: {category.color}">'
-        f'<h3><span class="rn-icon">{ICONS[category.icon]}</span>{category.title}</h3>'
+        f'<h{level} class="rn-kind"><span class="rn-icon">{ICONS[category.icon]}</span>{category.title}</h{level}>'
         f"<ul>{rows}</ul></section>"
     )
 
 
-def notes_html(notes: list[Note]) -> str:
+def notes_html(notes: list[Note], level: int) -> str:
     groups = []
     for category in NOTE_CATEGORIES:
         items = [note.message for note in notes if note.category == category.key]
         if items:
-            groups.append(group_html(category, items))
+            groups.append(group_html(category, items, level))
     return "".join(groups)
 
 
-def counts_html(notes: list[Note]) -> str:
-    counts = []
-    for category in NOTE_CATEGORIES:
-        count = sum(1 for note in notes if note.category == category.key)
-        # Every category keeps its column, so counts line up from row to row.
-        counts.append(
-            f'<span class="rn-count" style="--rn-color: {category.color}">'
-            f'<span class="rn-icon">{ICONS[category.icon]}</span>{count}'
-            f'<span class="rn-hidden"> {category.title.lower()}</span></span>'
-            if count
-            else '<span class="rn-count"></span>'
-        )
-    return f'<span class="rn-counts">{"".join(counts)}</span>' if notes else ""
-
-
-def row_html(release: Release) -> str:
-    """An earlier release, as one row that opens its page."""
-    return (
-        f'<li class="rn-row"><a href="{release.path}">'
-        f"<strong>{release.version}</strong>{time_element(release.date, long_date(release.date))}"
-        f'{counts_html(release.notes)}<span class="rn-open">{ICONS["arrow-right"]}</span></a></li>'
-    )
-
-
-def release_html(release: Release) -> str:
-    """The release a page is for, with everything that changed in it."""
-    channel = release.channel
+def release_html(release: Release, *, in_timeline: bool) -> str:
+    """A release's card, with everything that changed in it. In a timeline it
+    sits under its month, holds its anchor, and its version opens its page."""
     notes = release.notes
+    level = 3 if in_timeline else 2
     body = []
     if release.write_up is not None:
         if release.write_up.summary:
             body.append(f'<p class="rn-summary">{inline(release.write_up.summary)}</p>')
         for section, items in release.write_up_sections():
-            body.append(group_html(SECTION_CATEGORIES[section], items))
+            body.append(group_html(SECTION_CATEGORIES[section], items, level + 1))
         if notes:
             body.append(
                 f'<details class="rn-all"><summary>All changes <span>{len(notes)}</span></summary>'
-                f"{notes_html(notes)}</details>"
+                f"{notes_html(notes, level + 1)}</details>"
             )
     elif notes:
-        body.append(notes_html(notes))
+        body.append(notes_html(notes, level + 1))
     else:
         body.append('<p class="rn-quiet">Behind-the-scenes improvements.</p>')
+    anchor = f' id="{release.version}"' if in_timeline else ""
+    version = f'<a href="{release.path}">{release.version}</a>' if in_timeline else release.version
     return (
-        f'<article class="rn-release" style="--rn-accent: {channel.color}">'
-        f"<header><h2>{release.version}</h2>{time_element(release.date, long_date(release.date))}</header>"
+        f'<article class="rn-release"{anchor}>'
+        f'<header><h{level} class="rn-version">{version}</h{level}>'
+        f"{time_element(release.date, long_date(release.date))}</header>"
         f'{"".join(body)}</article>'
     )
+
+
+def by_month(releases: list[Release]) -> list[tuple[str, list[Release]]]:
+    """Releases, newest first, under their `YYYY-MM` months. One without a
+    date stays in its order, under the month of the release after it."""
+    months: list[tuple[str, list[Release]]] = []
+    month = next((release.date[:7] for release in releases if release.date), None)
+    if month is None:
+        raise SystemExit(f"No {releases[0].channel.path} release has a date.")
+    for release in releases:
+        month = release.date[:7] if release.date else month
+        if not months or months[-1][0] != month:
+            months.append((month, []))
+        months[-1][1].append(release)
+    return months
 
 
 class Site:
@@ -345,7 +350,7 @@ class Site:
             latest = self.releases[(channel.platform, channel.slug)][0]
             selected = ' aria-current="page"' if channel == current else ""
             channels.append(
-                f'<a class="rn-channel" href="/releases/{channel.platform}/{channel.slug}/"{selected}>'
+                f'<a class="rn-channel" href="{channel.path}"{selected}>'
                 f"{banner(channel.color, 'rn-banner')}<strong>{channel.title}</strong>"
                 f"<span>{' · '.join(filter(None, (str(latest.version), short_date(latest.date))))}</span></a>"
             )
@@ -354,52 +359,69 @@ class Site:
             f'<nav class="rn-channels" aria-label="Channel">{"".join(channels)}</nav>'
         )
 
-    def page_html(self, channel: Channel, index: int, canonical: str) -> str:
+    def timeline_html(self, channel: Channel, canonical: str) -> str:
+        """Every release of the channel in full, newest first, by month."""
         releases = self.releases[(channel.platform, channel.slug)]
-        release = releases[index]
         platform = platform_named(channel.platform)
-        step = EARLIER_RELEASES + 1
-        earlier = releases[index + 1 : index + step]
-        newer = None
-        if index > 0:
-            target = max(index - step, 0)
-            newer = releases[target].path if target else f"/releases/{channel.platform}/{channel.slug}/"
-        older = releases[index + step].path if index + step < len(releases) else None
+        months = by_month(releases)
+        links = "".join(f'<a href="#{month}">{month_name(month)}</a>' for month, _ in months)
+        sections = "".join(
+            f'<section class="rn-month"><h2 id="{month}">{month_name(month)}</h2>'
+            f'{"".join(release_html(release, in_timeline=True) for release in items)}</section>'
+            for month, items in months
+        )
+        return self.page_html(
+            channel,
+            canonical,
+            title=f"Crest for {platform.title} Release Notes · {channel.title}",
+            description=f"Every {channel.title} release of Crest for {platform.title} and what changed in it, newest first.",
+            head=self.switcher_html(channel) + f'<nav class="rn-months" aria-label="Month">{links}</nav>',
+            content=f'<div class="rn-timeline">{sections}</div>',
+        )
 
-        newer_button = (
-            f'<a class="button button-secondary button-small rn-more" href="{newer}">{ICONS["arrow-left"]}Newer releases</a>'
-            if newer
-            else ""
+    def release_page_html(self, release: Release) -> str:
+        """One release, alone, with the way to its place in the timeline."""
+        channel = release.channel
+        platform = platform_named(channel.platform)
+        return self.page_html(
+            channel,
+            release.path,
+            title=f"Crest {release.version} for {platform.title} · {channel.title} Release Notes",
+            description=description_for(release),
+            json_path=f"{release.path}release.json",
+            head=(
+                f'<nav class="rn-channels" aria-label="Release notes"><a class="rn-channel" href="{release.timeline_path}">'
+                f"{banner(channel.color, 'rn-banner')}<strong>View timeline</strong>"
+                f"<span>{platform.title} · {channel.title}</span></a></nav>"
+            ),
+            content=f'<div class="rn-single">{release_html(release, in_timeline=False)}</div>',
         )
-        older_button = (
-            f'<a class="button button-secondary button-small rn-more" href="{older}">Older releases{ICONS["arrow-right"]}</a>'
-            if older
-            else ""
-        )
-        rows = f'<ol class="rn-rows">{"".join(row_html(item) for item in earlier)}</ol>' if earlier else ""
-        if index == 0:
-            title = f"Crest for {platform.title} Release Notes · {channel.title}"
-        else:
-            title = f"Crest {release.version} for {platform.title} · {channel.title} Release Notes"
-        json_path = f"{release.path}release.json"
+
+    def page_html(
+        self,
+        channel: Channel,
+        canonical: str,
+        *,
+        title: str,
+        description: str,
+        head: str,
+        content: str,
+        json_path: Optional[str] = None,
+    ) -> str:
+        """The page both views share: the channel's panel, then `content`."""
         return (
-            head_html(title, description_for(release), canonical, stylesheet=STYLESHEET, json_path=json_path)
+            head_html(title, description, canonical, stylesheet=STYLESHEET, json_path=json_path)
             + "\n"
             + header_html(body_class="rn-page", main_id="release-notes", skip_label="Skip to release notes")
             + f"""
-  <main id="release-notes" class="rn">
+  <main id="release-notes" class="rn" style="--rn-accent: {channel.color}">
     <section class="rn-head stack-{channel.tone}">
       <div class="rn-head-inner">
         <h1>Release notes</h1>
-        {self.switcher_html(channel)}
-        {newer_button}
+        {head}
       </div>
     </section>
-    <div class="rn-timeline">
-      {release_html(release)}
-      {rows}
-      {older_button}
-    </div>
+    {content}
   </main>
 """
             + FOOTER
@@ -453,10 +475,9 @@ class Site:
         for platform in PLATFORMS:
             for channel in self.channels(platform):
                 releases = self.releases[(platform.slug, channel.slug)]
-                channel_path = f"/releases/{platform.slug}/{channel.slug}/"
-                write_page(channel_path, self.page_html(channel, 0, channel_path))
+                write_page(channel.path, self.timeline_html(channel, channel.path))
                 for index, release in enumerate(releases):
-                    write_page(release.path, self.page_html(channel, index, release.path))
+                    write_page(release.path, self.release_page_html(release))
                     older = releases[index + 1] if index + 1 < len(releases) else None
                     newer = releases[index - 1] if index > 0 else None
                     document = self.release_document(release, older, newer)
@@ -466,10 +487,10 @@ class Site:
             default = self.default_channel(platform)
             if default is not None:
                 platform_path = f"/releases/{platform.slug}/"
-                write_page(platform_path, self.page_html(default, 0, platform_path))
+                write_page(platform_path, self.timeline_html(default, platform_path))
 
         mac_stable = next(channel for channel in PLATFORMS[0].channels if channel.slug == "stable")
-        write_page("/releases/", self.page_html(mac_stable, 0, "/releases/"))
+        write_page("/releases/", self.timeline_html(mac_stable, "/releases/"))
         (output / "index.json").write_text(json.dumps(self.manifest(), separators=(",", ":")) + "\n")
         return pages
 

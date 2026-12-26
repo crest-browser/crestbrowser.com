@@ -25,6 +25,13 @@ it after each release. It checks out Crest, then:
 
 Release notes and Help Center articles are written in Crest, not here.
 
+## Release notes
+
+Each channel has a timeline, such as `/releases/mac/stable/`, with every release
+in full, newest first, by month. Each release also has a page of its own, such as
+`/releases/mac/stable/0.13.0/`, which holds that release alone and links to its
+place in the timeline. Crest opens a release's own page.
+
 ## Announcements
 
 `/announcements/` lists each release's announcement, newest first, and
