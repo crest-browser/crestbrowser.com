@@ -17,6 +17,10 @@ Reads the JSON Crest's `release:history` writes and renders
 The history says which releases each channel has and what changed in them;
 this script only decides how they look. It runs no git and reads no release
 note files, so it works from any checkout that has the history file.
+
+A release an announcement in `data/announcements/` names as its release notes
+opens with the announcement's video and a link to it, on the page of that
+version in every channel. Crest opens that page after an update.
 """
 
 from __future__ import annotations
@@ -35,7 +39,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from site_page import FOOTER, SITE_URL, banner, head_html, header_html, icon, inline, long_date, plain  # noqa: E402
 
 
-STYLESHEET = "/assets/releases.css?v=20261121-releases-3"
+REPOSITORY = pathlib.Path(__file__).resolve().parents[1]
+STYLESHEET = "/assets/releases.css?v=20261227-releases-4"
 # The release history format this script reads.
 HISTORY_SCHEMA = 1
 
@@ -95,6 +100,31 @@ class WriteUp:
 
     summary: Optional[str]
     sections: tuple[tuple[str, tuple[str, ...]], ...]
+
+
+@dataclass(frozen=True)
+class Film:
+    label: str
+    width: int
+    height: int
+
+
+@dataclass(frozen=True)
+class Announcement:
+    """The post about a release, with the video its page shows."""
+
+    slug: str
+    # The address of the release's own page, on the channel it was announced for.
+    release_notes: str
+    film: Optional[Film]
+
+    @property
+    def path(self) -> str:
+        return f"/announcements/{self.slug}/"
+
+    @property
+    def assets(self) -> str:
+        return f"/assets/announcements/{self.slug}"
 
 
 @dataclass
@@ -224,6 +254,25 @@ def read_history(path: pathlib.Path) -> dict[tuple[str, str], list[Release]]:
     return releases
 
 
+# MARK: - Announcements
+
+
+def read_announcements(data: pathlib.Path, assets: pathlib.Path) -> list[Announcement]:
+    """The announcements that name a release's page."""
+    announcements = []
+    for path in sorted(data.glob("*/post.json")):
+        post = json.loads(path.read_text(encoding="utf-8"))
+        if not post.get("releaseNotes"):
+            continue
+        slug = path.parent.name
+        film = None
+        if post.get("film"):
+            size = json.loads((assets / slug / "media.json").read_text(encoding="utf-8"))["film"]
+            film = Film(post["film"]["label"], size["width"], size["height"])
+        announcements.append(Announcement(slug, post["releaseNotes"], film))
+    return announcements
+
+
 # MARK: - Text
 
 
@@ -278,12 +327,29 @@ def notes_html(notes: list[Note], level: int) -> str:
     return "".join(groups)
 
 
-def release_html(release: Release, *, in_timeline: bool) -> str:
+def announcement_html(announcement: Announcement) -> str:
+    """The announcement's video, and the way to the announcement."""
+    film = ""
+    if announcement.film:
+        film = (
+            f'<video controls muted playsinline preload="metadata" poster="{announcement.assets}/poster.webp" '
+            f'width="{announcement.film.width}" height="{announcement.film.height}" '
+            f'aria-label="{html.escape(announcement.film.label)}">'
+            f'<source src="{announcement.assets}/film.mp4" type="video/mp4"></video>'
+        )
+    return (
+        f'<div class="rn-announcement">{film}'
+        f'<a class="button button-primary button-medium" href="{announcement.path}">Read the full announcement</a></div>'
+    )
+
+
+def release_html(release: Release, *, in_timeline: bool, announcement: Optional[Announcement] = None) -> str:
     """A release's card, with everything that changed in it. In a timeline it
-    sits under its month, holds its anchor, and its version opens its page."""
+    sits under its month, holds its anchor, and its version opens its page. On
+    its own page, its `announcement` comes first."""
     notes = release.notes
     level = 3 if in_timeline else 2
-    body = []
+    body = [announcement_html(announcement)] if announcement else []
     if release.write_up is not None:
         if release.write_up.summary:
             body.append(f'<p class="rn-summary">{inline(release.write_up.summary)}</p>')
@@ -326,8 +392,17 @@ def by_month(releases: list[Release]) -> list[tuple[str, list[Release]]]:
 class Site:
     """Every channel's releases, and the pages that show them."""
 
-    def __init__(self, releases: dict[tuple[str, str], list[Release]]) -> None:
+    def __init__(
+        self, releases: dict[tuple[str, str], list[Release]], announcements: list[Announcement]
+    ) -> None:
         self.releases = releases
+        # An announcement whose release isn't out yet has no page to link to.
+        versions = {release.path: release.version for items in releases.values() for release in items}
+        self.announcements = {
+            versions[announcement.release_notes]: announcement
+            for announcement in announcements
+            if announcement.release_notes in versions
+        }
 
     def channels(self, platform: Platform) -> list[Channel]:
         return [channel for channel in platform.channels if self.releases[(platform.slug, channel.slug)]]
@@ -383,6 +458,7 @@ class Site:
         """One release, alone, with the way to its place in the timeline."""
         channel = release.channel
         platform = platform_named(channel.platform)
+        card = release_html(release, in_timeline=False, announcement=self.announcements.get(release.version))
         return self.page_html(
             channel,
             release.path,
@@ -394,7 +470,7 @@ class Site:
                 f"{banner(channel.color, 'rn-banner')}<strong>View timeline</strong>"
                 f"<span>{platform.title} · {channel.title}</span></a></nav>"
             ),
-            content=f'<div class="rn-single">{release_html(release, in_timeline=False)}</div>',
+            content=f'<div class="rn-single">{card}</div>',
         )
 
     def page_html(
@@ -509,7 +585,11 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=pathlib.Path,
-        default=pathlib.Path(__file__).resolve().parents[1] / "site" / "releases",
+        default=REPOSITORY / "site" / "releases",
+    )
+    parser.add_argument("--announcements", type=pathlib.Path, default=REPOSITORY / "data" / "announcements")
+    parser.add_argument(
+        "--announcement-assets", type=pathlib.Path, default=REPOSITORY / "site" / "assets" / "announcements"
     )
     return parser.parse_args()
 
@@ -517,7 +597,7 @@ def parse_arguments() -> argparse.Namespace:
 def main() -> int:
     arguments = parse_arguments()
     releases = read_history(arguments.history)
-    site = Site(releases)
+    site = Site(releases, read_announcements(arguments.announcements, arguments.announcement_assets))
     pages = site.write(arguments.output)
     counts = ", ".join(f"{platform}/{channel} {len(items)}" for (platform, channel), items in releases.items())
     print(f"Wrote {pages} release pages to {arguments.output} ({counts}).")

@@ -30,7 +30,9 @@ Release notes and Help Center articles are written in Crest, not here.
 Each channel has a timeline, such as `/releases/mac/stable/`, with every release
 in full, newest first, by month. Each release also has a page of its own, such as
 `/releases/mac/stable/0.13.0/`, which holds that release alone and links to its
-place in the timeline. Crest opens a release's own page.
+place in the timeline. Crest opens a release's own page, after an update and
+from What's New, so a release with an announcement opens with the announcement's
+video and a link to it there.
 
 ## Announcements
 
@@ -44,6 +46,10 @@ place in the timeline. Crest opens a release's own page.
   alt text and captions of the artwork, the video, the cards and the screenshots.
 - `changes.md` holds what changed: `## Section` headings over
   `- **Lead.** text` items, with details indented under an item.
+
+A post stays off the site until its release notes page exists, so it can merge
+before the release: the deploy that adds the release's page adds the post, and
+the post's video to that page.
 
 To add one, copy the last post's folder, change the words, then make its media
 once on your own machine (it needs Pillow and ffmpeg) and commit what it writes
