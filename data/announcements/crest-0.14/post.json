@@ -1,0 +1,178 @@
+{
+  "title": "Crest 0.14: arrange Crest your way",
+  "date": "2026-12-27",
+  "line": "Customize Layout on Mac and iPad, tab cards and your own bar on iPhone, tabs that open where you want, easier shortcuts and Chromium's latest security fixes.",
+  "summary": "Crest 0.14.0 lets you arrange the window your way. On Mac, iPad and an open iPhone Duo, Customize Layout drags the address field, tabs, buttons and Spaces to any edge, or starts from a preset such as a tab strip or an icon rail. On iPhone, you choose what stands in the bar and whether it sits at the top or the bottom, and on iPhone and iPad your open tabs can show as cards with a picture of each page. New tabs and links can open right after the tab you're on, splits fit in one row, Undo brings back tabs you archived together, keyboard shortcuts are easier to change, dragging on Chromium pages works again on macOS 27.3, and Chromium is updated with the latest security fixes.",
+  "tone": "coral",
+  "releaseNotes": "/releases/mac/stable/0.14.0/",
+  "artwork": {
+    "alt": "Crest 0.14 update artwork: three window layouts, a new tab opening after the current one, editing a shortcut, dropping a tab to make a split, tab cards on iPhone, and iPhone Duo closed and open."
+  },
+  "film": {
+    "label": "The Crest 0.14 update video"
+  },
+  "cards": [
+    {
+      "name": "01-customize-layout",
+      "alt": "Customize Layout on the Mac, with the open tabs lifted out of the sidebar on their way to the top of the window, on a coral block",
+      "caption": "Drag tabs, buttons, the address field and Spaces to any edge of the window. Right-click an empty part of the sidebar to start."
+    },
+    {
+      "name": "02-presets",
+      "alt": "Three Crest windows with the Bottom Bar, Icons and Tab Strip presets, on a coral block",
+      "caption": "Start from a preset such as a tab strip or an icon rail, then change what you like."
+    },
+    {
+      "name": "03-button-group",
+      "alt": "Customize Layout close up: Back, Forward, Reload and New Tab together in one place in the sidebar, on a coral block",
+      "caption": "Put up to four buttons in one place. Drop one button on another to group them."
+    },
+    {
+      "name": "04-hide-until-pointed-at",
+      "alt": "The lower part of a Crest window, with a bar holding the address field along its bottom edge, on a coral block",
+      "caption": "Any side or bar can hide until you point at its edge of the window."
+    },
+    {
+      "name": "05-page-only",
+      "alt": "A Crest window showing only a web page, on a coral block",
+      "caption": "View › Page Only hides every side and bar at once."
+    },
+    {
+      "name": "06-drop-a-tab",
+      "alt": "A tab held over another in the sidebar, with a split on either side and New Folder in the middle, on a sky block",
+      "caption": "Drop a tab on either side of another for a split, or in the middle for a folder."
+    },
+    {
+      "name": "07-split-row",
+      "alt": "A split of Ferry times and Tile workshops in the sidebar twice: in a single row, then opened out, on a sky block",
+      "caption": "A split shows in one row. Click its chevron to open it out."
+    },
+    {
+      "name": "08-after-current-tab",
+      "alt": "The sidebar with a new Winter timetable tab directly below Ferry times, the page its link came from, on a butter block",
+      "caption": "New tabs and links can each open right after the tab you're on. Set both in Settings › Tabs."
+    },
+    {
+      "name": "09-shortcuts",
+      "alt": "Shortcuts in Settings, with the Open File row waiting for new keys, on a sage block",
+      "caption": "Edit a shortcut's keys in its row, or press keys to find the action that uses them."
+    },
+    {
+      "name": "10-tab-cards",
+      "alt": "Three iPhones showing open tabs as a grid, a stack and a deck, on a dark block",
+      "caption": "On iPhone and iPad, see your open tabs as a grid, a stack or a deck."
+    },
+    {
+      "name": "11-the-bar",
+      "alt": "Two iPhones: a page above the bar, and the Customize sheet with Share being dragged toward the bar, on a dark block",
+      "caption": "Choose what stands in the bar on iPhone. Hold Tabs in the bar to customize it."
+    },
+    {
+      "name": "12-duo-full-screen",
+      "alt": "A national park page filling iPhone Duo's outer display, on a slate block",
+      "caption": "On a closed iPhone Duo, pages fill the whole outer display."
+    },
+    {
+      "name": "13-duo-toolbar",
+      "alt": "iPhone Duo's outer display twice: the toolbar over the page, then docked beside it on the Space's blue theme, on a slate block",
+      "caption": "Tap the arrow under the camera for the toolbar, or dock it beside the page."
+    },
+    {
+      "name": "14-duo-toolbar-groups",
+      "alt": "Customize on iPhone Duo's outer display, with the docked toolbar's buttons in two groups on the Space's blue theme, on a slate block",
+      "caption": "In Customize, drag the toolbar's buttons together to share their glass, or apart to stand alone."
+    },
+    {
+      "name": "15-duo-layouts",
+      "alt": "Customize Layout on an open iPhone Duo, with six layouts across the top, on a slate block",
+      "caption": "Open iPhone Duo and start from six layouts."
+    },
+    {
+      "name": "16-duo-pieces",
+      "alt": "Customize Layout on an open iPhone Duo, with Share, Find in Page, Reader and Print in one group, on a slate block",
+      "caption": "Size any piece, and put up to four buttons in a group."
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01-customize-layout",
+      "alt": "Customize Layout with the open tabs lifted out of the sidebar, beside the presets, components and settings",
+      "caption": "Customize Layout. Drag any piece to an edge, or start from a preset."
+    },
+    {
+      "name": "02-tab-strip",
+      "alt": "A Crest window with the address field and a strip of tabs along the top, and no sidebar",
+      "caption": "The Tab Strip preset."
+    },
+    {
+      "name": "03-icons",
+      "alt": "A Crest window with a narrow rail of pinned and open tab icons on the left",
+      "caption": "The Icons preset leaves more room for the page."
+    },
+    {
+      "name": "04-bottom-bar",
+      "alt": "A Crest window with the sidebar on the left and buttons in a bar along the bottom",
+      "caption": "The Bottom Bar preset."
+    },
+    {
+      "name": "05-button-group",
+      "alt": "Customize Layout with the settings of a group of Back, Forward and Reload, and five arrangements to choose from",
+      "caption": "A group's settings. Pick how its buttons are arranged."
+    },
+    {
+      "name": "06-page-only",
+      "alt": "A Crest window showing only a web page",
+      "caption": "Page Only hides every side and bar."
+    },
+    {
+      "name": "07-drop-a-tab",
+      "alt": "A tab held over another in the sidebar, with a split on either side and New Folder in the middle",
+      "caption": "Drop a tab on either side of another for a split, or in the middle for a folder."
+    },
+    {
+      "name": "08-split",
+      "alt": "Two pages side by side in a split, which stands in one row of the sidebar",
+      "caption": "A split shows in one row of the sidebar."
+    },
+    {
+      "name": "09-after-current-tab",
+      "alt": "The sidebar with a new Winter timetable tab directly below Ferry times",
+      "caption": "A link can open right after the tab it came from."
+    },
+    {
+      "name": "10-shortcuts",
+      "alt": "Shortcuts in Settings, with the Open File row waiting for new keys",
+      "caption": "Edit a shortcut's keys in its row."
+    },
+    {
+      "name": "11-shortcuts-find",
+      "alt": "Shortcuts after pressing Command-T, showing New Tab",
+      "caption": "Press keys to find the action that uses them."
+    },
+    {
+      "name": "12-duo-full-screen",
+      "alt": "A national park page filling iPhone Duo's outer display",
+      "caption": "Pages fill iPhone Duo's whole outer display."
+    },
+    {
+      "name": "13-duo-toolbar-groups",
+      "alt": "Customize on iPhone Duo's outer display, with the docked toolbar's buttons in groups on the Space's blue theme",
+      "caption": "Drag the toolbar's buttons together or apart."
+    },
+    {
+      "name": "14-duo-layouts",
+      "alt": "Customize Layout on an open iPhone Duo, with six layouts across the top",
+      "caption": "Six layouts for the open iPhone Duo."
+    },
+    {
+      "name": "15-duo-pieces",
+      "alt": "Customize Layout on an open iPhone Duo, with four buttons in one group",
+      "caption": "Up to four buttons in one group."
+    },
+    {
+      "name": "16-duo-open",
+      "alt": "An open iPhone Duo with tab cards and a row of four buttons beside a national park page",
+      "caption": "Tab cards beside the page."
+    }
+  ]
+}
