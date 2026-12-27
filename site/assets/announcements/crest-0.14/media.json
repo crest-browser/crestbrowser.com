@@ -1,0 +1,298 @@
+{
+  "artwork": {
+    "width": 2400,
+    "height": 1350,
+    "widths": [
+      800,
+      1600,
+      2400
+    ]
+  },
+  "share": {
+    "width": 1200,
+    "height": 630
+  },
+  "film": {
+    "width": 1920,
+    "height": 1080,
+    "seconds": 119.2
+  },
+  "poster": {
+    "width": 1920,
+    "height": 1080
+  },
+  "cards": {
+    "01-customize-layout": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "02-presets": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "03-button-group": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "04-hide-until-pointed-at": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "05-page-only": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "06-drop-a-tab": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "07-split-row": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "08-after-current-tab": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "09-shortcuts": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "10-tab-cards": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "11-the-bar": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "12-duo-full-screen": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "13-duo-toolbar": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "14-duo-toolbar-groups": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "15-duo-layouts": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    },
+    "16-duo-pieces": {
+      "width": 1600,
+      "height": 900,
+      "widths": [
+        800,
+        1600
+      ]
+    }
+  },
+  "screenshots": {
+    "01-customize-layout": {
+      "width": 2400,
+      "height": 1500,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "02-tab-strip": {
+      "width": 2400,
+      "height": 1500,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "03-icons": {
+      "width": 2400,
+      "height": 1500,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "04-bottom-bar": {
+      "width": 2400,
+      "height": 1500,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "05-button-group": {
+      "width": 2400,
+      "height": 1500,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "06-page-only": {
+      "width": 2400,
+      "height": 1500,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "07-drop-a-tab": {
+      "width": 2400,
+      "height": 1500,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "08-split": {
+      "width": 2400,
+      "height": 1500,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "09-after-current-tab": {
+      "width": 2400,
+      "height": 1500,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "10-shortcuts": {
+      "width": 1822,
+      "height": 1756,
+      "widths": [
+        800,
+        1600,
+        1822
+      ]
+    },
+    "11-shortcuts-find": {
+      "width": 1822,
+      "height": 1756,
+      "widths": [
+        800,
+        1600,
+        1822
+      ]
+    },
+    "12-duo-full-screen": {
+      "width": 1398,
+      "height": 2034,
+      "widths": [
+        800,
+        1398
+      ]
+    },
+    "13-duo-toolbar-groups": {
+      "width": 1398,
+      "height": 2034,
+      "widths": [
+        800,
+        1398
+      ]
+    },
+    "14-duo-layouts": {
+      "width": 2400,
+      "height": 1688,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "15-duo-pieces": {
+      "width": 2400,
+      "height": 1688,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    },
+    "16-duo-open": {
+      "width": 2400,
+      "height": 1688,
+      "widths": [
+        800,
+        1600,
+        2400
+      ]
+    }
+  }
+}
