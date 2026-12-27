@@ -18,6 +18,10 @@ which is generated at deploy time and never committed:
 - `/announcements/<slug>/`: one post.
 - `/announcements/feed.xml`: the posts as an Atom feed.
 - `/announcements/sitemap.xml`: the posts, for search engines.
+
+A post waits for the release it announces: until its release notes page is in
+`site/releases/`, which `build-release-pages.py` writes first, none of these
+show it. So a post can merge before its release, and both go live together.
 """
 
 from __future__ import annotations
@@ -241,6 +245,11 @@ def read_posts(data: pathlib.Path, assets: pathlib.Path) -> list[Announcement]:
     """Every post, newest first."""
     posts = [read_post(folder, assets) for folder in sorted(data.iterdir()) if (folder / "post.json").exists()]
     return sorted(posts, key=lambda post: (post.date, post.slug), reverse=True)
+
+
+def is_released(post: Announcement, site: pathlib.Path) -> bool:
+    """Whether the post's release notes page is built, or it names none."""
+    return post.release_notes is None or (site / post.release_notes.strip("/") / "index.html").exists()
 
 
 # MARK: - Rendering
@@ -533,12 +542,19 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--data", type=pathlib.Path, default=REPOSITORY / "data" / "announcements")
     parser.add_argument("--assets", type=pathlib.Path, default=REPOSITORY / "site" / "assets" / "announcements")
     parser.add_argument("--output", type=pathlib.Path, default=REPOSITORY / "site" / "announcements")
+    parser.add_argument(
+        "--site", type=pathlib.Path, default=REPOSITORY / "site", help="the site holding the built release pages"
+    )
     return parser.parse_args()
 
 
 def main() -> int:
     arguments = parse_arguments()
-    posts = read_posts(arguments.data, arguments.assets)
+    every_post = read_posts(arguments.data, arguments.assets)
+    posts = [post for post in every_post if is_released(post, arguments.site)]
+    for post in every_post:
+        if post not in posts:
+            print(f"{post.slug} waits for {post.release_notes}, which isn't built.")
     write(posts, arguments.output)
     print(f"Wrote {len(posts)} announcements to {arguments.output}: {', '.join(post.slug for post in posts)}.")
     return 0
